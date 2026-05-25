@@ -1,0 +1,769 @@
+/* 3D Club table skin
+   This file is loaded after game.css and replaces the old panel/grid look
+   with a single felt table: concealed racks on the perimeter, exposed melds
+   in front of the racks, and no visible rack/discard boundaries. */
+
+body[data-theme="club3d"] {
+  --club-felt:#064632;
+  --club-felt-dark:#01231d;
+  --club-gold:#d4af37;
+  --club-gold-2:#c58d34;
+  --club-gold-dark:#6b4018;
+  --club-ivory:#fff8e2;
+  --club-ink:#f3df9f;
+}
+
+body[data-theme="club3d"] .wind-chip:not(.active) {
+  background:linear-gradient(180deg,#fff5c9,#d4af37) !important;
+  border-color:rgba(255,240,176,0.86) !important;
+  color:#08261f !important;
+  box-shadow:0 5px 12px rgba(0,0,0,0.22), inset 0 -2px 0 rgba(115,79,24,0.20) !important;
+}
+
+body[data-theme="club3d"] .action-bar .btn-outline.can-act {
+  background:linear-gradient(180deg,#fff1b8,#d4af37) !important;
+  border-color:#fff0b0 !important;
+  color:#08261f !important;
+  animation:none !important;
+  box-shadow:0 5px 14px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.45) !important;
+}
+
+body[data-theme="club3d"] .action-bar .btn-outline.can-act:not(:disabled):hover {
+  background:linear-gradient(180deg,#fff6cf,#e4bf4a) !important;
+  border-color:#fff7d6 !important;
+  color:#08261f !important;
+  transform:translateY(-1px);
+}
+
+body[data-theme="club3d"] .action-bar .btn-outline.can-act.timed::before,
+body[data-theme="club3d"] .action-bar .btn-outline.can-act.timed:not(:disabled):hover::before {
+  background:linear-gradient(180deg,#fff1b8,#d4af37) !important;
+}
+
+body[data-theme="club3d"] #gameScreen {
+  background:
+    linear-gradient(90deg, rgba(88,52,26,0.62) 0 10px, transparent 10px calc(100% - 18px), rgba(88,52,26,0.72) calc(100% - 18px)),
+    radial-gradient(ellipse at 50% 54%, rgba(10,122,88,0.34), transparent 62%),
+    var(--club-felt-dark) !important;
+}
+
+body[data-theme="club3d"] header {
+  height:56px !important;
+  padding:0 18px !important;
+  background:rgba(2,31,25,0.93) !important;
+  border-bottom:1px solid rgba(212,175,55,0.72) !important;
+  box-shadow:0 12px 24px rgba(0,0,0,0.28) !important;
+  backdrop-filter:blur(12px);
+}
+
+body[data-theme="club3d"] .game-main {
+  display:flex !important;
+  gap:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+}
+
+body[data-theme="club3d"] .game-wrap {
+  position:relative !important;
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  display:block !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  background:rgba(1,18,12,0.98) !important;
+  box-shadow:inset 0 0 118px rgba(0,0,0,0.34) !important;
+  perspective:900px !important;
+}
+
+body[data-theme="club3d"] .game-wrap::before,
+body[data-theme="club3d"] .game-wrap::after {
+  display:none !important;
+}
+
+body[data-theme="club3d"] .game-wrap::before {
+  content:'' !important;
+  display:block !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+  background:
+    radial-gradient(ellipse at 50% 60%, rgba(8,126,92,0.38), transparent 65%),
+    radial-gradient(circle at 21% 27%, rgba(255,255,255,0.045), transparent 24%),
+    linear-gradient(135deg, rgba(2,45,36,0.97), rgba(5,92,70,0.90) 54%, rgba(2,30,25,0.97)) !important;
+  clip-path:polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%) !important;
+}
+
+/* Remove visible boundaries: the table should feel like one continuous surface. */
+body[data-theme="club3d"] .center-table,
+body[data-theme="club3d"] .discard-pool,
+body[data-theme="club3d"] .player-panel,
+body[data-theme="club3d"] .hand-row,
+body[data-theme="club3d"] .displayed-row {
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+}
+
+body[data-theme="club3d"] .center-table {
+  position:absolute !important;
+  left:205px !important;
+  right:205px !important;
+  top:124px !important;
+  bottom:172px !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+
+body[data-theme="club3d"] .discard-pool {
+  height:100% !important;
+  padding:12px !important;
+  align-content:center !important;
+  justify-content:center !important;
+  gap:4px !important;
+}
+
+/* Player panels become invisible positioning layers. */
+body[data-theme="club3d"] .player-panel {
+  position:absolute !important;
+  z-index:2 !important;
+  overflow:visible !important;
+  padding:0 !important;
+}
+
+body[data-theme="club3d"] .player-panel.top {
+  left:205px !important;
+  right:205px !important;
+  top:24px !important;
+  height:98px !important;
+  display:block !important;
+}
+
+body[data-theme="club3d"] .player-panel.left {
+  left:28px !important;
+  top:124px !important;
+  bottom:172px !important;
+  width:154px !important;
+}
+
+body[data-theme="club3d"] .player-panel.right {
+  right:28px !important;
+  top:124px !important;
+  bottom:172px !important;
+  width:154px !important;
+}
+
+body[data-theme="club3d"] .player-panel.bottom {
+  left:205px !important;
+  right:205px !important;
+  bottom:12px !important;
+  height:150px !important;
+  display:block !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+}
+
+/* Plaques sit away from tile lanes. */
+body[data-theme="club3d"] .wind-chip {
+  width:42px !important;
+  height:42px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:1px solid rgba(212,175,55,0.76) !important;
+  border-radius:50% !important;
+  background:linear-gradient(180deg, #fff9df, #ead8a0) !important;
+  color:#13251d !important;
+  font-size:18px !important;
+  box-shadow:0 7px 14px rgba(0,0,0,0.24), inset 0 -2px 0 rgba(132,84,28,0.18) !important;
+}
+
+body[data-theme="club3d"] .player-name,
+body[data-theme="club3d"] .player-score {
+  color:var(--club-ink) !important;
+  font-weight:400 !important;
+  letter-spacing:0.12em !important;
+  text-transform:uppercase !important;
+  text-align:center !important;
+}
+
+body[data-theme="club3d"] .player-panel.top > div:first-child {
+  position:absolute !important;
+  left:0 !important;
+  top:0 !important;
+}
+
+body[data-theme="club3d"] .player-panel.top > div:nth-child(2) {
+  position:absolute !important;
+  left:50% !important;
+  top:0 !important;
+  transform:translateX(-50%) !important;
+  width:max-content !important;
+  max-width:calc(100vw - 440px) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  gap:8px !important;
+}
+
+body[data-theme="club3d"] .player-panel.top > div:last-child {
+  position:absolute !important;
+  right:0 !important;
+  top:18px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  gap:3px !important;
+  min-width:84px !important;
+  padding:7px 8px !important;
+  border:1px solid rgba(212,175,55,0.28) !important;
+  border-radius:14px !important;
+  background:rgba(2,28,23,0.22) !important;
+  backdrop-filter:blur(8px) !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .wind-chip,
+body[data-theme="club3d"] .player-panel.right .wind-chip {
+  position:absolute !important;
+  top:10px !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+}
+
+/* Left panel: info in the left ~80px, away from tile column (right:66px). */
+body[data-theme="club3d"] .player-panel.left .wind-chip {
+  left:19px !important;
+  transform:none !important;
+}
+
+/* Right panel: info in the right ~80px, away from tile column (left:66px). */
+body[data-theme="club3d"] .player-panel.right .wind-chip {
+  left:auto !important;
+  right:19px !important;
+  transform:none !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .player-name,
+body[data-theme="club3d"] .player-panel.right .player-name {
+  position:absolute !important;
+  top:60px !important;
+  left:0 !important;
+  right:0 !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .player-name {
+  right:66px !important;
+}
+
+body[data-theme="club3d"] .player-panel.right .player-name {
+  left:66px !important;
+  right:0 !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .player-score,
+body[data-theme="club3d"] .player-panel.right .player-score {
+  position:absolute !important;
+  top:76px !important;
+  left:0 !important;
+  right:0 !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .player-score {
+  right:66px !important;
+}
+
+body[data-theme="club3d"] .player-panel.right .player-score {
+  left:66px !important;
+  right:0 !important;
+}
+
+/* Bonus/flower tiles: at the bottom of the exposed-meld column (the "corner"). */
+body[data-theme="club3d"] .player-panel.left .bonus-row {
+  position:absolute !important;
+  bottom:14px !important;
+  right:-42px !important;
+  flex-direction:column !important;
+  gap:2px !important;
+  z-index:3 !important;
+}
+
+body[data-theme="club3d"] .player-panel.right .bonus-row {
+  position:absolute !important;
+  bottom:14px !important;
+  left:-42px !important;
+  flex-direction:column !important;
+  gap:2px !important;
+  z-index:3 !important;
+}
+
+body[data-theme="club3d"] .player-panel.top .bonus-row {
+  position:absolute !important;
+  top:0 !important;
+  right:0 !important;
+  gap:2px !important;
+  z-index:3 !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .bonus-row.hidden-bonus-row .tile-back.sm,
+body[data-theme="club3d"] .player-panel.right .bonus-row.hidden-bonus-row .tile-back.sm {
+  width:42px !important;
+  height:30px !important;
+  border-radius:6px 6px 4px 4px !important;
+  border:1px solid rgba(77,48,20,0.35) !important;
+  background:
+    linear-gradient(180deg, #efe0a8 0 55%, #c08020 55% 82%, #6b3808 82% 100%) !important;
+  box-shadow:
+    0 5px 9px rgba(0,0,0,0.30),
+    inset 0 2px 0 rgba(255,255,255,0.72),
+    inset 0 -3px 0 rgba(72,43,18,0.22) !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .bonus-row.hidden-bonus-row .tile-back.sm::before,
+body[data-theme="club3d"] .player-panel.right .bonus-row.hidden-bonus-row .tile-back.sm::before {
+  left:2px !important;
+  right:2px !important;
+  top:auto !important;
+  bottom:-4px !important;
+  width:auto !important;
+  height:5px !important;
+  border-radius:0 0 5px 5px !important;
+  background:linear-gradient(180deg,#c08020,#6b3808) !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .bonus-row.hidden-bonus-row .tile-back.sm::after,
+body[data-theme="club3d"] .player-panel.right .bonus-row.hidden-bonus-row .tile-back.sm::after {
+  left:5px !important;
+  right:5px !important;
+  top:4px !important;
+  bottom:auto !important;
+  width:auto !important;
+  height:9px !important;
+  border:0 !important;
+  border-radius:4px 4px 2px 2px !important;
+  background:linear-gradient(180deg, rgba(255,255,255,0.56), rgba(255,255,255,0.12)) !important;
+  box-shadow:none !important;
+}
+
+/* Concealed racks: table-edge placement. */
+body[data-theme="club3d"] .player-panel.top .hand-row {
+  position:absolute !important;
+  top:0 !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  gap:4px !important;
+  width:max-content !important;
+  padding:0 !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .hand-row,
+body[data-theme="club3d"] .player-panel.right .hand-row {
+  position:absolute !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:1px !important;
+  width:58px !important;
+  padding:0 !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .hand-row {
+  right:8px !important;
+}
+
+body[data-theme="club3d"] .player-panel.right .hand-row {
+  left:8px !important;
+}
+
+/* Exposed melds are in front of the racks, toward the table center. */
+body[data-theme="club3d"] .player-panel.top .displayed-row {
+  position:absolute !important;
+  top:64px !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  display:flex !important;
+  justify-content:center !important;
+  align-items:flex-end !important;
+  gap:6px !important;
+  min-height:38px !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .displayed-row,
+body[data-theme="club3d"] .player-panel.right .displayed-row {
+  position:absolute !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  min-width:36px !important;
+  min-height:90px !important;
+}
+
+/* Each exposed set-group faces the discard pool (tiles stacked vertically). */
+body[data-theme="club3d"] .player-panel.left .displayed-row .set-group,
+body[data-theme="club3d"] .player-panel.right .displayed-row .set-group {
+  flex-direction:column !important;
+  gap:2px !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .displayed-row {
+  right:-42px !important;
+}
+
+body[data-theme="club3d"] .player-panel.right .displayed-row {
+  left:-42px !important;
+}
+
+body[data-theme="club3d"] .player-panel.bottom .displayed-row {
+  position:absolute !important;
+  right:18px !important;
+  top:22px !important;
+  display:flex !important;
+  justify-content:flex-end !important;
+  align-items:flex-end !important;
+  gap:6px !important;
+  min-height:42px !important;
+}
+
+body[data-theme="club3d"] .player-panel.bottom .hand-row {
+  position:absolute !important;
+  left:30px !important;
+  right:145px !important;
+  bottom:28px !important;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  justify-content:center !important;
+  align-items:flex-end !important;
+  gap:4px !important;
+  padding:0 !important;
+}
+
+body[data-theme="club3d"] .player-panel.bottom > div > div:last-child {
+  position:static !important;
+}
+
+body[data-theme="club3d"] .player-panel.bottom > div > div:last-child .wind-chip {
+  position:absolute !important;
+  right:42px !important;
+  bottom:34px !important;
+}
+
+body[data-theme="club3d"] .player-panel.bottom > div > div:last-child .player-name {
+  position:absolute !important;
+  right:18px !important;
+  bottom:12px !important;
+}
+
+body[data-theme="club3d"] .player-panel.bottom > div > div:last-child .player-score {
+  position:absolute !important;
+  right:18px !important;
+  bottom:-6px !important;
+}
+
+/* Top rack backs: ivory face with gold bottom edge, landscape orientation. */
+body[data-theme="club3d"] .player-panel.top .tile-back.sm {
+  width:42px !important;
+  height:30px !important;
+  border-radius:6px 6px 4px 4px !important;
+  border:1px solid rgba(77,48,20,0.35) !important;
+  opacity:1 !important;
+  background:
+    linear-gradient(180deg, #efe0a8 0 55%, #c08020 55% 82%, #6b3808 82% 100%) !important;
+  box-shadow:
+    0 5px 9px rgba(0,0,0,0.30),
+    inset 0 2px 0 rgba(255,255,255,0.72),
+    inset 0 -3px 0 rgba(72,43,18,0.22) !important;
+}
+
+body[data-theme="club3d"] .player-panel.top .tile-back.sm::before {
+  content:'' !important;
+  position:absolute !important;
+  left:2px !important;
+  right:2px !important;
+  bottom:-4px !important;
+  height:5px !important;
+  border-radius:0 0 5px 5px !important;
+  background:linear-gradient(180deg,#c08020,#6b3808) !important;
+}
+
+body[data-theme="club3d"] .player-panel.top .tile-back.sm::after {
+  content:'' !important;
+  position:absolute !important;
+  left:5px !important;
+  right:5px !important;
+  top:4px !important;
+  width:auto !important;
+  height:9px !important;
+  border:0 !important;
+  border-radius:4px 4px 2px 2px !important;
+  background:linear-gradient(180deg, rgba(255,255,255,0.56), rgba(255,255,255,0.12)) !important;
+  box-shadow:none !important;
+}
+
+/* Side racks: ivory face with 3D edge facing the center table. */
+/* LEFT rack: ivory face on left, gold edge on right (toward center). */
+body[data-theme="club3d"] .player-panel.left .tile-back.sm {
+  width:52px !important;
+  height:26px !important;
+  margin-top:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  opacity:1 !important;
+  background:
+    linear-gradient(90deg, #efe0a8 0 72%, #c08020 72% 88%, #6b3808 88% 100%) !important;
+  box-shadow:
+    4px 0 8px rgba(0,0,0,0.28),
+    inset 2px 0 0 rgba(255,245,200,0.72),
+    inset 0 -1px 0 rgba(107,56,8,0.36) !important;
+}
+
+/* RIGHT rack: ivory face on right, gold edge on left (toward center). */
+body[data-theme="club3d"] .player-panel.right .tile-back.sm {
+  width:52px !important;
+  height:26px !important;
+  margin-top:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  opacity:1 !important;
+  background:
+    linear-gradient(270deg, #efe0a8 0 72%, #c08020 72% 88%, #6b3808 88% 100%) !important;
+  box-shadow:
+    -4px 0 8px rgba(0,0,0,0.28),
+    inset -2px 0 0 rgba(255,245,200,0.72),
+    inset 0 -1px 0 rgba(107,56,8,0.36) !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .tile-back.sm:first-child,
+body[data-theme="club3d"] .player-panel.right .tile-back.sm:first-child {
+  border-radius:9px 9px 0 0 !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .tile-back.sm:last-child,
+body[data-theme="club3d"] .player-panel.right .tile-back.sm:last-child {
+  border-radius:0 0 9px 9px !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .tile-back.sm::before {
+  content:'' !important;
+  position:absolute !important;
+  top:0 !important;
+  right:-5px !important;
+  bottom:0 !important;
+  left:auto !important;
+  width:5px !important;
+  height:auto !important;
+  border-radius:0 !important;
+  background:linear-gradient(90deg,#c08020,#6b3808) !important;
+}
+
+body[data-theme="club3d"] .player-panel.right .tile-back.sm::before {
+  content:'' !important;
+  position:absolute !important;
+  top:0 !important;
+  left:-5px !important;
+  bottom:0 !important;
+  right:auto !important;
+  width:5px !important;
+  height:auto !important;
+  border-radius:0 !important;
+  background:linear-gradient(270deg,#c08020,#6b3808) !important;
+}
+
+body[data-theme="club3d"] .player-panel.left .tile-back.sm::after {
+  content:'' !important;
+  position:absolute !important;
+  left:3px !important;
+  right:8px !important;
+  top:0 !important;
+  bottom:0 !important;
+  width:auto !important;
+  height:auto !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.46), rgba(255,255,255,0.04)),
+    linear-gradient(180deg, transparent calc(100% - 1px), rgba(107,56,8,0.40) calc(100% - 1px)) !important;
+  box-shadow:none !important;
+}
+
+body[data-theme="club3d"] .player-panel.right .tile-back.sm::after {
+  content:'' !important;
+  position:absolute !important;
+  left:8px !important;
+  right:3px !important;
+  top:0 !important;
+  bottom:0 !important;
+  width:auto !important;
+  height:auto !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:
+    linear-gradient(270deg, rgba(255,255,255,0.46), rgba(255,255,255,0.04)),
+    linear-gradient(180deg, transparent calc(100% - 1px), rgba(107,56,8,0.40) calc(100% - 1px)) !important;
+  box-shadow:none !important;
+}
+
+body[data-theme="club3d"] .set-group {
+  background:rgba(2,24,20,0.16) !important;
+  border:1px solid rgba(212,175,55,0.18) !important;
+  box-shadow:0 8px 16px rgba(0,0,0,0.18) !important;
+}
+
+body[data-theme="club3d"] .chat-panel {
+  width:220px !important;
+  margin:0 !important;
+  border-radius:0 !important;
+  border-top:0 !important;
+  border-right:0 !important;
+  border-bottom:0 !important;
+  border-left:1px solid rgba(212,175,55,0.46) !important;
+  padding-bottom:58px !important;
+}
+
+body[data-theme="club3d"] .chat-panel.collapsed {
+  width:28px !important;
+}
+
+body[data-theme="club3d"] .action-bar {
+  left:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  border-radius:0 !important;
+}
+
+@media (max-width:980px) {
+  body[data-theme="club3d"] .game-wrap {
+    padding:0 !important;
+  }
+
+  body[data-theme="club3d"] .center-table {
+    left:70px !important;
+    right:70px !important;
+    top:76px !important;
+    bottom:104px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.top {
+    left:72px !important;
+    right:72px !important;
+    top:12px !important;
+    height:62px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.left,
+  body[data-theme="club3d"] .player-panel.right {
+    top:76px !important;
+    bottom:104px !important;
+    width:54px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.left { left:18px !important; }
+  body[data-theme="club3d"] .player-panel.right { right:18px !important; }
+
+  body[data-theme="club3d"] .player-panel.bottom {
+    left:72px !important;
+    right:72px !important;
+    bottom:6px !important;
+    height:92px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.top > div:last-child,
+  body[data-theme="club3d"] .player-panel.left .player-name,
+  body[data-theme="club3d"] .player-panel.left .player-score,
+  body[data-theme="club3d"] .player-panel.right .player-name,
+  body[data-theme="club3d"] .player-panel.right .player-score {
+    display:none !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.top .tile-back.sm {
+    width:28px !important;
+    height:20px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.left .tile-back.sm,
+  body[data-theme="club3d"] .player-panel.right .tile-back.sm {
+    width:34px !important;
+    height:17px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.left .hand-row,
+  body[data-theme="club3d"] .player-panel.right .hand-row {
+    width:38px !important;
+  }
+
+  body[data-theme="club3d"] .chat-panel {
+    width:28px !important;
+    padding-bottom:44px !important;
+  }
+
+  body[data-theme="club3d"] .chat-panel:not(.collapsed) {
+    position:absolute !important;
+    top:0 !important;
+    right:0 !important;
+    bottom:44px !important;
+    width:min(260px, 64vw) !important;
+    z-index:160 !important;
+  }
+}
+
+@media (max-height:500px) {
+  body[data-theme="club3d"] header {
+    height:36px !important;
+  }
+
+  body[data-theme="club3d"] .center-table {
+    left:60px !important;
+    right:60px !important;
+    top:56px !important;
+    bottom:78px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.top {
+    left:64px !important;
+    right:64px !important;
+    top:8px !important;
+    height:46px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.left,
+  body[data-theme="club3d"] .player-panel.right {
+    top:56px !important;
+    bottom:78px !important;
+    width:42px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.bottom {
+    left:64px !important;
+    right:64px !important;
+    bottom:4px !important;
+    height:68px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.top .tile-back.sm {
+    width:24px !important;
+    height:17px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.left .tile-back.sm,
+  body[data-theme="club3d"] .player-panel.right .tile-back.sm {
+    width:28px !important;
+    height:14px !important;
+  }
+
+  body[data-theme="club3d"] .player-panel.left .hand-row,
+  body[data-theme="club3d"] .player-panel.right .hand-row {
+    width:32px !important;
+  }
+}

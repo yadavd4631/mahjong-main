@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7Y2S4TV8DQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7Y2S4TV8DQ');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mahjo</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0a3428">
+  <link rel="icon" href="/images/brand/mahjo-icon.png" type="image/jpeg">
+  <!-- iOS home-screen support (Safari ignores manifest icons) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mahjo">
+  <link rel="apple-touch-icon" href="/images/icons/icon-192.png">
+  <link rel="apple-touch-startup-image" href="/images/brand/mahjo-splash.png">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Nunito:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;700&family=Space+Mono:wght@700&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Squada+One&display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/game.css?v=25">
+  <link rel="stylesheet" href="/css/club3d.css?v=4">
+
+  <!-- iOS install nudge styles -->
+  <style>
+    #ios-nudge {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 99999;
+      background: #4d0d1e;
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Nunito', -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+      transform: translateY(calc(100% + 40px));
+      transition: transform 0.4s cubic-bezier(0.34,1.3,0.64,1);
+      pointer-events: none;
+      opacity: 0;
+    }
+    #ios-nudge.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #ios-nudge-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #ios-nudge-body { flex: 1; min-width: 0; }
+    #ios-nudge-body strong { display: block; font-size: 15px; margin-bottom: 3px; }
+    #ios-nudge-share {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      vertical-align: middle;
+      background: rgba(255,255,255,0.18);
+      border-radius: 6px;
+      padding: 1px 5px;
+      margin: 0 1px;
+    }
+    #ios-nudge-close {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.55);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      align-self: flex-start;
+    }
+    #ios-nudge-close:hover { color: #fff; }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIGN-IN SCREEN / SPLASH -->
+  <div id="signInScreen">
+    <div class="signin-box">
+      <img src="/images/brand/mahjo-icon.png" class="signin-logo-img" alt="Mahjo">
+      <div class="splash-wordmark">MAHJO</div>
+      <div class="signin-actions">
+        <div class="signin-spinner" id="signinSpinner"></div>
+        <div class="signin-btn-wrap">
+        <button onclick="signInWithGoogle()" class="btn-google-signin">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          Sign in with Google
+        </button>
+        <div id="signinError" class="signin-error hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYWALL SCREEN -->
+  <div id="paywallScreen" class="hidden">
+    <div class="signin-box">
+      <img src="/images/brand/mahjo-icon.png" class="signin-logo-img signin-logo-img-sm" alt="Mahjo">
+      <div class="paywall-heading">Your free trial has ended</div>
+      <div class="paywall-copy">Subscribe to keep playing with friends.</div>
+      <a id="paywallSubscribeBtn" href="#" class="btn-paywall-subscribe">Subscribe to Mahjo →</a>
+      <button onclick="signOutUser()" class="paywall-signout-btn">Sign out</button>
+    </div>
+  </div>
+
+  <!-- ====== PRE-GAME (Home / Join / Pre-Lobby / Lobby / Rules) ====== -->
+
+  <!-- Shared pre-game header is duplicated per screen so each renders independently
+       and can have a slightly different chrome (e.g., pre-lobby is slim, lobby on phone
+       hides nav). -->
+
+  <!-- HOME SCREEN -->
+  <div id="homeScreen" class="screen pregame-screen hidden">
+    <header class="pregame-header">
+      <div class="pregame-header-left">
+        <img class="brand-mark-img" src="/images/brand/mahjo-icon.png" alt="Mahjo">
+      </div>
+      <nav class="pregame-header-nav">
+        <button class="pregame-nav-link" onclick="showRules()">Rules</button>
+        <button class="pregame-nav-link" onclick="openProfile()">Stats</button>
+        <button class="pregame-nav-link" onclick="openSettings()">Settings</button>
+        <button class="pregame-avatar" id="pregameAvatarBtn" onclick="togglePregameProfileMenu(event)" aria-label="Profile menu">
+          <img class="pregame-avatar-img" id="pregameAvatarImg" alt="">
+          <span class="pregame-avatar-initial" id="pregameAvatarInitial"></span>
+        </button>
+      </nav>
+    </header>
+    <div class="pregame-hairline"></div>
+
+    <main class="home-main">
+      <button type="button" class="home-card" onclick="createRoomFromHome()">
+        <div class="home-card-icon">+</div>
+        <div class="home-card-title">Create Table</div>
+        <div class="home-card-sub">Start a new session</div>
+      </button>
+
+      <div class="home-wordmark">
+        <div class="home-wordmark-eyebrow">welcome to</div>
+        <div class="home-wordmark-title">MAHJO</div>
+        <div class="home-wordmark-bar"></div>
+      </div>
+
+      <button type="button" class="home-card" onclick="showJoin()">
+        <div class="home-card-icon home-card-enter-icon">
+          <span class="home-card-enter-arrow">→</span><span class="home-card-enter-bracket">]</span>
+        </div>
+        <div class="home-card-title">Join Table</div>
+        <div class="home-card-sub">Enter room code</div>
+      </button>
+    </main>
+
+    <div id="lobbyStatus" class="lobby-status pregame-status"></div>
+
+    <div id="trialBanner" class="trial-banner hidden">
+      <span id="trialBannerText"></span>
+      <a id="trialBannerLink" href="#" class="trial-banner-link" target="_blank">Subscribe →</a>
+    </div>
+
+    <!-- Anchored profile menu (positioned by CSS near the avatar) -->
+    <div id="pregameProfileMenu" class="pregame-profile-menu hidden">
+      <div class="pregame-profile-menu-name" id="pregameProfileMenuName"></div>
+      <div class="pregame-profile-menu-email" id="pregameProfileMenuEmail"></div>
+      <button class="pregame-profile-menu-item" onclick="openProfile()">My Profile</button>
+      <button class="pregame-profile-menu-item" onclick="signOutUser()">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- JOIN SCREEN -->
+  <div id="joinScreen" class="screen pregame-screen hidden">
+    <header class="pregame-header">
+      <div class="pregame-header-left">
+        <img class="brand-mark-img" src="/images/brand/mahjo-icon.png" alt="Mahjo">
+      </div>
+      <nav class="pregame-header-nav">
+        <button class="pregame-nav-link" onclick="showRules()">Rules</button>
+        <button class="pregame-nav-link" onclick="openProfile()">Stats</button>
+        <button class="pregame-nav-link" onclick="openSettings()">Settings</button>
+        <button class="pregame-avatar" onclick="togglePregameProfileMenu(event)" aria-label="Profile menu">
+          <img class="pregame-avatar-img pregame-avatar-img-clone" alt="">
+          <span class="pregame-avatar-initial pregame-avatar-initial-clone"></span>
+        </button>
+      </nav>
+    </header>
+    <div class="pregame-hairline"></div>
+
+    <main class="join-main">
+      <h2 class="join-heading">Enter Room Code</h2>
+      <div class="join-code-row" id="joinCodeRow">
+        <input class="join-code-box" maxlength="1" autocomplete="off" inputmode="text" data-idx="0">
+        <input class="join-code-box" maxlength="1" autocomplete="off" inputmode="text" data-idx="1">
+        <input class="join-code-box" maxlength="1" autocomplete="off" inputmode="text" data-idx="2">
+        <input class="join-code-box" maxlength="1" autocomplete="off" inputmode="text" data-idx="3">
+      </div>
+      <button type="button" class="join-cta" onclick="joinRoomFromCode()">JOIN</button>
+      <button type="button" class="join-back" onclick="showHome()">← Back</button>
+      <div id="joinStatus" class="lobby-status pregame-status"></div>
+    </main>
+  </div>
+
+  <!-- PRE-LOBBY SCREEN (round table + room code share) -->
+  <div id="preLobbyScreen" class="screen pregame-screen hidden">
+    <header class="pregame-header pregame-header-slim">
+      <div class="pregame-header-left">
+        <img class="brand-mark-img" src="/images/brand/mahjo-icon.png" alt="Mahjo">
+        <button type="button" class="pregame-exit" onclick="returnToHome()">Exit ←</button>
+        <span class="preLobby-code-hidden" id="preLobbyCode" style="display:none"></span>
+      </div>
+    </header>
+
+    <main class="prelobby-main">
+      <div class="prelobby-board">
+        <div class="prelobby-seat prelobby-seat-north" data-seat="0">
+          <div class="prelobby-seat-dot"></div>
+          <div class="prelobby-seat-name">Empty Seat</div>
+        </div>
+        <div class="prelobby-seat prelobby-seat-west" data-seat="1">
+          <div class="prelobby-seat-dot"></div>
+          <div class="prelobby-seat-name">Empty Seat</div>
+        </div>
+        <div class="prelobby-seat prelobby-seat-east" data-seat="2">
+          <div class="prelobby-seat-dot"></div>
+          <div class="prelobby-seat-name">Empty Seat</div>
+        </div>
+        <div class="prelobby-seat prelobby-seat-south" data-seat="3">
+          <div class="prelobby-seat-dot"></div>
+          <div class="prelobby-seat-name">Empty Seat</div>
+        </div>
+        <div class="prelobby-table">
+          <div class="prelobby-table-label">ROOM CODE</div>
+          <div class="prelobby-table-code" id="displayCode"></div>
+          <div class="prelobby-table-divider"></div>
+          <div class="prelobby-table-share">Share with friends</div>
+          <div class="prelobby-table-hint">Bots will automatically join empty seats on Start</div>
+        </div>
+      </div>
+
+      <div class="prelobby-side-stack">
+        <aside class="prelobby-chat-rail">
+          <div class="prelobby-chat-title">Chat</div>
+          <div class="prelobby-chat-messages" id="preLobbyChatMessages">
+            <div class="prelobby-chat-empty">No messages yet.</div>
+          </div>
+          <div class="prelobby-chat-input-row">
+            <input type="text" class="prelobby-chat-input" id="preLobbyChatInput" placeholder="Say something…" maxlength="100">
+          </div>
+        </aside>
+        <button id="enterLobbyBtn" class="cta-gold hidden" onclick="enterRoomLobby()">Enter Lobby</button>
+      </div>
+    </main>
+
+    <!-- Hidden compat: code shared with multiple existing references -->
+    <div id="playerList" class="hidden"></div>
+  </div>
+
+  <!-- ROOM LOBBY SCREEN (players · modes · chat → Start) -->
+  <div id="roomLobbyScreen" class="screen pregame-screen hidden">
+    <header class="pregame-header">
+      <div class="pregame-header-left">
+        <img class="brand-mark-img" src="/images/brand/mahjo-icon.png" alt="Mahjo">
+        <span id="lobbyDisplayCode" hidden></span>
+      </div>
+      <nav class="pregame-header-nav">
+        <button class="pregame-nav-link" onclick="showRules()">Rules</button>
+        <button class="pregame-nav-link" onclick="openProfile()">Stats</button>
+        <button class="pregame-nav-link" onclick="openSettings()">Settings</button>
+        <button class="pregame-avatar" onclick="togglePregameProfileMenu(event)" aria-label="Profile menu">
+          <img class="pregame-avatar-img pregame-avatar-img-clone" alt="">
+          <span class="pregame-avatar-initial pregame-avatar-initial-clone"></span>
+        </button>
+      </nav>
+    </header>
+    <div class="pregame-hairline"></div>
+
+    <main class="lobby-main-grid">
+      <aside class="lobby-players-panel">
+        <div class="lobby-panel-title">
+          Room <span class="lobby-panel-room-code" id="lobbyPanelRoomCode"></span>
+        </div>
+        <div id="lobbyPlayerList" class="lobby-player-list"></div>
+        <div id="roomScores" class="room-scores hidden">
+          <h3>Current Scores</h3>
+          <div id="scoreDisplay"></div>
+        </div>
+        <div class="lobby-bot-hint">Auto-fills with bots on Start</div>
+      </aside>
+
+      <section class="lobby-modes-panel">
+        <div class="lobby-modes-title">Game Modes</div>
+        <div class="lobby-mode-grid" id="lobbyModeGrid">
+          <button type="button" class="lobby-mode-tile selected" data-mode="classic" onclick="selectLobbyMode(this)">
+            <div class="lobby-mode-symbol wind">東</div>
+            <div class="lobby-mode-tile-name">East</div>
+          </button>
+          <button type="button" class="lobby-mode-tile" data-mode="south" onclick="selectLobbyMode(this)">
+            <div class="lobby-mode-symbol wind">南</div>
+            <div class="lobby-mode-tile-name">South</div>
+          </button>
+          <button type="button" class="lobby-mode-tile" data-mode="west" onclick="selectLobbyMode(this)">
+            <div class="lobby-mode-symbol wind">西</div>
+            <div class="lobby-mode-tile-name">West</div>
+          </button>
+          <button type="button" class="lobby-mode-tile" data-mode="north-west" onclick="selectLobbyMode(this)">
+            <div class="lobby-mode-symbol wind">北</div>
+            <div class="lobby-mode-tile-name">North (West)</div>
+          </button>
+          <button type="button" class="lobby-mode-tile" data-mode="passport" onclick="selectLobbyMode(this)">
+            <div class="lobby-mode-symbol passport">✦</div>
+            <div class="lobby-mode-tile-name">East - Passport</div>
+          </button>
+          <button type="button" class="lobby-mode-tile" data-mode="american" onclick="selectLobbyMode(this)">
+            <div class="lobby-mode-symbol amc">AMC</div>
+            <div class="lobby-mode-tile-name">American (2026)</div>
+          </button>
+        </div>
+        <p id="lobbyHostOnlyMsg" class="lobby-host-only-msg hidden">Only the host can choose the game mode.</p>
+        <div class="lobby-modes-actions">
+          <button type="button" class="cta-neutral" onclick="returnToHome()">Return Home</button>
+          <button type="button" class="cta-gold" onclick="startGameFromLobby()">Start Game</button>
+        </div>
+      </section>
+
+      <aside class="lobby-chat-panel">
+        <div class="lobby-panel-title">Chat</div>
+        <div class="lobby-chat-messages" id="lobbyChatMessages">
+          <div class="lobby-chat-empty">No messages yet.</div>
+        </div>
+        <div class="lobby-chat-input-row">
+          <input type="text" class="lobby-chat-input" id="lobbyChatInput" placeholder="Say something…" maxlength="100">
+        </div>
+      </aside>
+    </main>
+
+    <div id="roomLobbyStatus" class="lobby-status pregame-status"></div>
+  </div>
+
+  <!-- RULES SCREEN (scaffold) -->
+  <div id="rulesScreen" class="screen pregame-screen hidden">
+    <header class="pregame-header">
+      <div class="pregame-header-left">
+        <img class="brand-mark-img" src="/images/brand/mahjo-icon.png" alt="Mahjo">
+      </div>
+      <nav class="pregame-header-nav">
+        <button class="pregame-nav-link" onclick="showRules()">Rules</button>
+        <button class="pregame-nav-link" onclick="openProfile()">Stats</button>
+        <button class="pregame-nav-link" onclick="openSettings()">Settings</button>
+        <button class="pregame-avatar" onclick="togglePregameProfileMenu(event)" aria-label="Profile menu">
+          <img class="pregame-avatar-img pregame-avatar-img-clone" alt="">
+          <span class="pregame-avatar-initial pregame-avatar-initial-clone"></span>
+        </button>
+      </nav>
+    </header>
+    <div class="pregame-hairline"></div>
+
+    <main class="rules-main">
+
+      <!-- Back + title -->
+      <div class="rules-nav-row">
+        <button class="rules-back-btn" onclick="showHome()">← Home</button>
+        <h2 class="rules-heading">How to Play</h2>
+      </div>
+
+      <!-- Tab bar -->
+      <div class="rules-tabs" id="rulesTabs">
+        <button class="rules-tab active" onclick="showRulesTab('general',this)">Tiles &amp; Terms</button>
+        <button class="rules-tab" onclick="showRulesTab('gameplay',this)">Gameplay</button>
+        <button class="rules-tab" onclick="showRulesTab('east',this)">East Round</button>
+        <button class="rules-tab" onclick="showRulesTab('passport',this)">Passport</button>
+        <button class="rules-tab" onclick="showRulesTab('south',this)">South Round</button>
+        <button class="rules-tab" onclick="showRulesTab('westNorth',this)">West &amp; North</button>
+      </div>
+
+      <!-- Scrollable content -->
+      <div class="rules-content">
+
+        <!-- ══════════ TILES & TERMS ══════════ -->
+        <div class="rules-section" id="rules-general">
+
+          <div class="rh2">The Tile Set (144 tiles)</div>
+          <div class="rt-cat-grid">
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">Characters / Cracs</div>
+              <div class="rt-cat-aliases">Also: Manzu, Craks</div>
+              <div class="rt-tile-row">
+                <img src="/images/tiles/Man1.svg" class="rt-tile" alt="1 Char">
+                <img src="/images/tiles/Man2.svg" class="rt-tile" alt="2 Char">
+                <img src="/images/tiles/Man3.svg" class="rt-tile" alt="3 Char">
+                <span class="rt-tile-ellipsis">···</span>
+                <img src="/images/tiles/Man9.svg" class="rt-tile" alt="9 Char">
+              </div>
+              <div class="rt-cat-count">36 tiles · 1–9, ×4 each</div>
+            </div>
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">Bamboo / Boos / Bams</div>
+              <div class="rt-cat-aliases">Also: Souzu, Bams</div>
+              <div class="rt-tile-row">
+                <img src="/images/tiles/Sou1.svg" class="rt-tile" alt="1 Bam">
+                <img src="/images/tiles/Sou2.svg" class="rt-tile" alt="2 Bam">
+                <img src="/images/tiles/Sou3.svg" class="rt-tile" alt="3 Bam">
+                <span class="rt-tile-ellipsis">···</span>
+                <img src="/images/tiles/Sou9.svg" class="rt-tile" alt="9 Bam">
+              </div>
+              <div class="rt-cat-count">36 tiles · 1–9, ×4 each</div>
+            </div>
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">Dots / Circles / Rings</div>
+              <div class="rt-cat-aliases">Also: Pinzu</div>
+              <div class="rt-tile-row">
+                <img src="/images/tiles/Pin1.svg" class="rt-tile" alt="1 Dot">
+                <img src="/images/tiles/Pin2.svg" class="rt-tile" alt="2 Dot">
+                <img src="/images/tiles/Pin3.svg" class="rt-tile" alt="3 Dot">
+                <span class="rt-tile-ellipsis">···</span>
+                <img src="/images/tiles/Pin9.svg" class="rt-tile" alt="9 Dot">
+              </div>
+              <div class="rt-cat-count">36 tiles · 1–9, ×4 each</div>
+            </div>
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">Winds</div>
+              <div class="rt-cat-aliases">Honours</div>
+              <div class="rt-tile-row">
+                <img src="/images/tiles/Ton.svg" class="rt-tile" alt="East">
+                <img src="/images/tiles/Nan.svg" class="rt-tile" alt="South">
+                <img src="/images/tiles/Shaa.svg" class="rt-tile" alt="West">
+                <img src="/images/tiles/Pei.svg" class="rt-tile" alt="North">
+              </div>
+              <div class="rt-cat-count">16 tiles · East, South, West, North — ×4 each</div>
+            </div>
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">Dragons</div>
+              <div class="rt-cat-aliases">Honours</div>
+              <div class="rt-tile-row">
+                <img src="/images/tiles/Hatsu.svg" class="rt-tile" alt="Green Dragon">
+                <img src="/images/tiles/Chun.svg" class="rt-tile" alt="Red Dragon">
+                <img src="/images/tiles/Haku.svg" class="rt-tile" alt="White Dragon">
+              </div>
+              <div class="rt-cat-count">12 tiles · Green 發, Red 中, White 白 — ×4 each</div>
+            </div>
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">Flowers &amp; Seasons</div>
+              <div class="rt-cat-aliases">Bonus tiles — replaced on draw</div>
+              <div class="rt-tile-row">
+                <img src="/images/tiles/Flower1.png" class="rt-tile" alt="Flower 1">
+                <img src="/images/tiles/Flower2.png" class="rt-tile" alt="Flower 2">
+                <img src="/images/tiles/Flower3.png" class="rt-tile" alt="Flower 3">
+                <img src="/images/tiles/Flower4.png" class="rt-tile" alt="Flower 4">
+              </div>
+              <div class="rt-tile-row" style="margin-top:4px">
+                <img src="/images/tiles/Season1.png" class="rt-tile" alt="Season 1">
+                <img src="/images/tiles/Season2.png" class="rt-tile" alt="Season 2">
+                <img src="/images/tiles/Season3.png" class="rt-tile" alt="Season 3">
+                <img src="/images/tiles/Season4.png" class="rt-tile" alt="Season 4">
+              </div>
+              <div class="rt-cat-count">8 tiles total · automatically replaced when drawn</div>
+            </div>
+          </div>
+
+          <div class="rh2">Terminology</div>
+          <div class="rt-term-grid">
+            <div class="rt-term-row"><span class="rt-term">Terminals</span><span class="rt-def">All 1s and 9s in any suit</span></div>
+            <div class="rt-term-row"><span class="rt-term">Dragons</span><span class="rt-def">White, Green, and Red</span></div>
+            <div class="rt-term-row"><span class="rt-term">Winds</span><span class="rt-def">East, South, West, North</span></div>
+            <div class="rt-term-row"><span class="rt-term">Honours</span><span class="rt-def">Winds and Dragons</span></div>
+            <div class="rt-term-row"><span class="rt-term">Majors</span><span class="rt-def">Terminals (all 1s &amp; 9s) and Honours</span></div>
+            <div class="rt-term-row"><span class="rt-term">Minors</span><span class="rt-def">Numbered tiles 2–8 in all three suits</span></div>
+            <div class="rt-term-row"><span class="rt-term">Bouquet</span><span class="rt-def">1–4 of all Seasons, or 1–4 of all Flowers</span></div>
+            <div class="rt-term-row"><span class="rt-term">Knit</span><span class="rt-def">2 tiles — same number, different suit. No Honours</span></div>
+          </div>
+
+          <div class="rh2">Set Types</div>
+          <div class="rt-sets-grid">
+
+            <div class="rt-set-card">
+              <div class="rt-set-name">Pung</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Nan.svg" class="rt-tile">
+                <img src="/images/tiles/Nan.svg" class="rt-tile">
+                <img src="/images/tiles/Nan.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">3 identical tiles from any suit or Honour. Can be claimed from a discard.</div>
+            </div>
+
+            <div class="rt-set-card">
+              <div class="rt-set-name">Kong</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Chun.svg" class="rt-tile">
+                <img src="/images/tiles/Chun.svg" class="rt-tile">
+                <img src="/images/tiles/Chun.svg" class="rt-tile">
+                <img src="/images/tiles/Chun.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">4 identical tiles. Counts as 3 in the hand — draw a replacement tile from the wall.</div>
+            </div>
+
+            <div class="rt-set-card">
+              <div class="rt-set-name">Pure Run (Chow)</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Pin4.svg" class="rt-tile">
+                <img src="/images/tiles/Pin5.svg" class="rt-tile">
+                <img src="/images/tiles/Pin6.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">3 consecutive numbers in the same suit.</div>
+            </div>
+
+            <div class="rt-set-card">
+              <div class="rt-set-name">Mixed Run (Mixed Chow)</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man3.svg" class="rt-tile">
+                <img src="/images/tiles/Sou4.svg" class="rt-tile">
+                <img src="/images/tiles/Pin5.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">3 consecutive numbers — one from each of the three suits.</div>
+            </div>
+
+            <div class="rt-set-card">
+              <div class="rt-set-name">Crochet</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man8.svg" class="rt-tile">
+                <img src="/images/tiles/Sou8.svg" class="rt-tile">
+                <img src="/images/tiles/Pin8.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">Same number in all three suits. No Honours.</div>
+            </div>
+
+            <div class="rt-set-card">
+              <div class="rt-set-name">Pair</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Hatsu.svg" class="rt-tile">
+                <img src="/images/tiles/Hatsu.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">2 identical tiles. Every standard winning hand contains exactly one pair.</div>
+            </div>
+
+            <div class="rt-set-card">
+              <div class="rt-set-name">Knit Pair</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man4.svg" class="rt-tile">
+                <img src="/images/tiles/Sou4.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">2 tiles — same number, different suits. No Honours.<br>
+                <em>If a Knit Pair is in the hand, a Crochet must also be present. A Crochet does not require a Knit.</em></div>
+            </div>
+
+          </div>
+        </div><!-- /rules-general -->
+
+        <!-- ══════════ GAMEPLAY ══════════ -->
+        <div class="rules-section hidden" id="rules-gameplay">
+
+          <div class="rh2">Setup &amp; Seating</div>
+          <ul class="rt-list">
+            <li>4 players required — invite friends or fill seats with <strong>bots</strong>.</li>
+            <li>Seats are assigned automatically. <strong>East</strong> starts the round. Moving right (anticlockwise): East → South → West → North.</li>
+            <li>Play proceeds <strong>anticlockwise</strong>.</li>
+            <li>East is dealt <strong>14 tiles</strong>; all other players receive <strong>13</strong>.</li>
+            <li>Flowers and Seasons are <strong>bonus tiles</strong> — replaced automatically when drawn. They do not count toward your hand.</li>
+          </ul>
+
+          <div class="rt-note">
+            <strong>East Advantage &amp; Penalty:</strong> East <strong>doubles</strong> their score when winning, and <strong>pays double</strong> to the winner when they lose. This applies in every round.
+          </div>
+
+          <div class="rh2">Drawing &amp; Discarding</div>
+          <ul class="rt-list">
+            <li>On your turn, draw the next tile from the wall.</li>
+            <li>After drawing (or claiming), discard one tile from your hand.</li>
+            <li>Other players may <strong>claim</strong> your discard to form a Pung, Kong, or Chow (Chow only from the player whose turn immediately precedes yours).</li>
+            <li>Claiming for <strong>Mahjong</strong> always takes priority over any other claim.</li>
+          </ul>
+
+          <div class="rh2">Winning</div>
+          <ul class="rt-list">
+            <li>The standard winning hand is <strong>4 Sets + 1 Pair</strong> from 14 tiles.</li>
+            <li>Declare <strong>Mahjong</strong> when your 14th tile (drawn or claimed discard) completes your hand.</li>
+            <li>In the declaration screen, arrange your tiles to clearly show your sets and pair before confirming.</li>
+          </ul>
+
+          <div class="rh2">Dead Hands</div>
+          <ul class="rt-list">
+            <li>Claiming a discard that leads to an <strong>invalid hand declaration</strong> results in a dead hand.</li>
+            <li>Dead hand players continue drawing and discarding for the rest of the round but <strong>cannot win</strong>.</li>
+          </ul>
+
+          <div class="rh2">Round Options</div>
+          <div class="rt-cat-grid">
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">East Round</div>
+              <div class="rt-cat-aliases">Standard mahjong — classic rules, 4 sets + 1 pair.</div>
+            </div>
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">Passport</div>
+              <div class="rt-cat-aliases">East Round with a required passport pattern declared before revealing.</div>
+            </div>
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">South Round</div>
+              <div class="rt-cat-aliases">Each player picks a special card defining their exact hand goal.</div>
+            </div>
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">West Round — Goulash</div>
+              <div class="rt-cat-aliases">Pung and Kong only. No Chows or Crochets allowed.</div>
+            </div>
+            <div class="rt-cat-card">
+              <div class="rt-cat-name">North Round — Joker</div>
+              <div class="rt-cat-aliases">Goulash with a wild Joker number (2–8) chosen by East.</div>
+            </div>
+          </div>
+
+        </div><!-- /rules-gameplay -->
+
+        <!-- ══════════ EAST ROUND ══════════ -->
+        <div class="rules-section hidden" id="rules-east">
+
+          <p class="rdesc">The classic round. Build a hand of <strong>4 Sets + 1 Pair</strong> using your 14 tiles. East begins with 14; all others draw their 14th from the wall or claim it as a discard.</p>
+
+          <div class="rh2">Valid Sets</div>
+          <div class="rt-sets-grid">
+            <div class="rt-set-card">
+              <div class="rt-set-name">Pung</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man5.svg" class="rt-tile">
+                <img src="/images/tiles/Man5.svg" class="rt-tile">
+                <img src="/images/tiles/Man5.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">3 identical tiles — any suit or Honour.</div>
+            </div>
+            <div class="rt-set-card">
+              <div class="rt-set-name">Kong</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Hatsu.svg" class="rt-tile">
+                <img src="/images/tiles/Hatsu.svg" class="rt-tile">
+                <img src="/images/tiles/Hatsu.svg" class="rt-tile">
+                <img src="/images/tiles/Hatsu.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">4 identical tiles. Draw a replacement from the wall.</div>
+            </div>
+            <div class="rt-set-card">
+              <div class="rt-set-name">Pure Run (Chow)</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Sou6.svg" class="rt-tile">
+                <img src="/images/tiles/Sou7.svg" class="rt-tile">
+                <img src="/images/tiles/Sou8.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">3 consecutive numbers in the same suit.</div>
+            </div>
+            <div class="rt-set-card">
+              <div class="rt-set-name">Mixed Run (Mixed Chow)</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man2.svg" class="rt-tile">
+                <img src="/images/tiles/Sou3.svg" class="rt-tile">
+                <img src="/images/tiles/Pin4.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">3 consecutive, one tile from each suit.</div>
+            </div>
+            <div class="rt-set-card">
+              <div class="rt-set-name">Crochet</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man6.svg" class="rt-tile">
+                <img src="/images/tiles/Sou6.svg" class="rt-tile">
+                <img src="/images/tiles/Pin6.svg" class="rt-tile">
+              </div>
+              <div class="rt-set-desc">Same number across all 3 suits.</div>
+            </div>
+          </div>
+
+          <div class="rt-note">
+            <strong>Knit Pair as the pair slot:</strong> A Knit (same number, 2 different suits) may fill the pair slot — but only if the hand also contains a Crochet set. A Crochet does not require a Knit.
+          </div>
+
+          <div class="rh2">Claiming Discards</div>
+          <ul class="rt-list">
+            <li>You may claim any discard to complete a <strong>Pung</strong>.</li>
+            <li>You may only claim the discard of the player immediately before you for a <strong>Pure Run (Chow)</strong>.</li>
+            <li>A discard claim for <strong>Mahjong</strong> always takes priority over any other claim.</li>
+            <li>Claimed sets are placed <strong>face-up</strong> on your side of the table.</li>
+          </ul>
+
+          <div class="rh2">Scoring</div>
+          <ul class="rt-list">
+            <li><strong>Normal Hand</strong> — 500 pts, paid by all three opponents.</li>
+            <li><strong>Concealed Hand</strong> — 1,000 pts (all sets self-drawn, last tile from discard).</li>
+            <li><strong>Fully Concealed</strong> — 2,000 pts (self-draw win with no claimed sets).</li>
+            <li><strong>East always pays and earns double</strong> in all of the above.</li>
+          </ul>
+
+          <div class="rh2">Flower &amp; Season Bonuses</div>
+          <p class="rdesc">Bonus payouts are settled separately from the win — every player with qualifying flowers or seasons collects from all three opponents.</p>
+          <ul class="rt-list">
+            <li><strong>Own Pair</strong> — You hold your seat's matching Flower and Season (e.g. seat 2 holds Flower 2 + Season 2): <strong>+500 pts</strong>.</li>
+            <li><strong>Round Pair</strong> — You hold the round's matching Flower and Season (East Round = #1, South Round = #2): <strong>+500 pts</strong>.</li>
+            <li><strong>Pure Bouquet</strong> — You hold all 4 Flowers or all 4 Seasons: <strong>+1,000 pts</strong> per complete set.</li>
+            <li><strong>Mixed Bouquet</strong> — You hold all four values (1–4) spread across Flowers and Seasons combined: <strong>+500 pts</strong>.</li>
+          </ul>
+
+        </div><!-- /rules-east -->
+
+        <!-- ══════════ PASSPORT MODE ══════════ -->
+        <div class="rules-section hidden" id="rules-passport">
+
+          <p class="rdesc">Passport Mode plays like East Round with one key addition: before revealing your winning hand you must <strong>declare which Passport pattern</strong> it contains. The declared passport must be satisfied — or your hand is dead.</p>
+
+          <div class="rh2">How It Works</div>
+          <ul class="rt-list">
+            <li>When declaring Mahjong, choose your passport from the dropdown <strong>before confirming</strong>.</li>
+            <li>A passport is a specific partial pattern (5–9 tiles) embedded within your 14-tile hand.</li>
+            <li>The passport tiles occupy some of your set and pair slots — your full 14 tiles (including the passport) must form a complete <strong>4 Sets + 1 Pair</strong>.</li>
+            <li>Wrong passport declared → <strong>dead hand</strong>.</li>
+            <li>A full passport reference guide is shown automatically for the first game in a Passport room.</li>
+          </ul>
+
+          <div class="rh2">9-Card Passports</div>
+          <p class="rdesc" style="margin-bottom:10px">These fill 9 of your 14 tiles, leaving 5 for one more set + pair.</p>
+          <div class="rt-passport-grid">
+
+            <div class="rt-passport-card">
+              <div class="rt-passport-tag">9 tiles</div>
+              <div class="rt-passport-card-name">Three Chows (Different Suits)</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man2.svg" class="rt-tile"><img src="/images/tiles/Man3.svg" class="rt-tile"><img src="/images/tiles/Man4.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Sou5.svg" class="rt-tile"><img src="/images/tiles/Sou6.svg" class="rt-tile"><img src="/images/tiles/Sou7.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Pin1.svg" class="rt-tile"><img src="/images/tiles/Pin2.svg" class="rt-tile"><img src="/images/tiles/Pin3.svg" class="rt-tile">
+              </div>
+              <div class="rt-passport-card-desc">Three Pure Runs, each in a different suit.</div>
+            </div>
+
+            <div class="rt-passport-card">
+              <div class="rt-passport-tag">9 tiles</div>
+              <div class="rt-passport-card-name">Three Chows (Same Suit)</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man1.svg" class="rt-tile"><img src="/images/tiles/Man2.svg" class="rt-tile"><img src="/images/tiles/Man3.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Man4.svg" class="rt-tile"><img src="/images/tiles/Man5.svg" class="rt-tile"><img src="/images/tiles/Man6.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Man7.svg" class="rt-tile"><img src="/images/tiles/Man8.svg" class="rt-tile"><img src="/images/tiles/Man9.svg" class="rt-tile">
+              </div>
+              <div class="rt-passport-card-desc">Three Pure Runs all in the same suit.</div>
+            </div>
+
+            <div class="rt-passport-card">
+              <div class="rt-passport-tag">9 tiles</div>
+              <div class="rt-passport-card-name">Three Mixed Chows</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man1.svg" class="rt-tile"><img src="/images/tiles/Sou2.svg" class="rt-tile"><img src="/images/tiles/Pin3.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Man4.svg" class="rt-tile"><img src="/images/tiles/Sou5.svg" class="rt-tile"><img src="/images/tiles/Pin6.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Man7.svg" class="rt-tile"><img src="/images/tiles/Sou8.svg" class="rt-tile"><img src="/images/tiles/Pin9.svg" class="rt-tile">
+              </div>
+              <div class="rt-passport-card-desc">Three Mixed Runs — one tile from each suit per run.</div>
+            </div>
+
+          </div>
+
+          <div class="rh2">6-Card Passports</div>
+          <p class="rdesc" style="margin-bottom:10px">These fill 6 tiles, leaving 8 for two more sets + pair.</p>
+          <div class="rt-passport-grid">
+
+            <div class="rt-passport-card">
+              <div class="rt-passport-tag">6 tiles</div>
+              <div class="rt-passport-card-name">Three Pairs (Same Suit)</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Sou2.svg" class="rt-tile"><img src="/images/tiles/Sou2.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Sou5.svg" class="rt-tile"><img src="/images/tiles/Sou5.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Sou8.svg" class="rt-tile"><img src="/images/tiles/Sou8.svg" class="rt-tile">
+              </div>
+              <div class="rt-passport-card-desc">Three pairs, all in the same numbered suit.</div>
+            </div>
+
+            <div class="rt-passport-card">
+              <div class="rt-passport-tag">6 tiles</div>
+              <div class="rt-passport-card-name">Three Pairs (Different Suits)</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man3.svg" class="rt-tile"><img src="/images/tiles/Man3.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Sou6.svg" class="rt-tile"><img src="/images/tiles/Sou6.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Pin9.svg" class="rt-tile"><img src="/images/tiles/Pin9.svg" class="rt-tile">
+              </div>
+              <div class="rt-passport-card-desc">Three pairs, one from each different suit.</div>
+            </div>
+
+            <div class="rt-passport-card">
+              <div class="rt-passport-tag">6 tiles</div>
+              <div class="rt-passport-card-name">Three Knits (Same 2 Suits)</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Man2.svg" class="rt-tile"><img src="/images/tiles/Sou2.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Man5.svg" class="rt-tile"><img src="/images/tiles/Sou5.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Man8.svg" class="rt-tile"><img src="/images/tiles/Sou8.svg" class="rt-tile">
+              </div>
+              <div class="rt-passport-card-desc">Three Knit Pairs all using the same two suits.</div>
+            </div>
+
+          </div>
+
+          <div class="rh2">5-Card Passports</div>
+          <p class="rdesc" style="margin-bottom:10px">These fill 5 tiles, leaving 9 for three sets + pair.</p>
+          <div class="rt-passport-grid">
+
+            <div class="rt-passport-card">
+              <div class="rt-passport-tag">5 tiles</div>
+              <div class="rt-passport-card-name">Honour Pung + Honour Pair</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Ton.svg" class="rt-tile"><img src="/images/tiles/Ton.svg" class="rt-tile"><img src="/images/tiles/Ton.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Hatsu.svg" class="rt-tile"><img src="/images/tiles/Hatsu.svg" class="rt-tile">
+              </div>
+              <div class="rt-passport-card-desc">A Pung of any Honour + a Pair of any other Honour (Wind or Dragon).</div>
+            </div>
+
+            <div class="rt-passport-card">
+              <div class="rt-passport-tag">5 tiles</div>
+              <div class="rt-passport-card-name">NEWS + Wind</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Nan.svg" class="rt-tile">
+                <img src="/images/tiles/Ton.svg" class="rt-tile">
+                <img src="/images/tiles/Pei.svg" class="rt-tile">
+                <img src="/images/tiles/Shaa.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Nan.svg" class="rt-tile">
+              </div>
+              <div class="rt-passport-card-desc">One each of N, E, W, S Wind — plus any one Wind Paired.</div>
+            </div>
+
+            <div class="rt-passport-card">
+              <div class="rt-passport-tag">5 tiles</div>
+              <div class="rt-passport-card-name">GRW + Honour Pair</div>
+              <div class="rt-set-example">
+                <img src="/images/tiles/Hatsu.svg" class="rt-tile">
+                <img src="/images/tiles/Chun.svg" class="rt-tile">
+                <img src="/images/tiles/Haku.svg" class="rt-tile">
+                <span class="rt-tile-sep"></span>
+                <img src="/images/tiles/Ton.svg" class="rt-tile"><img src="/images/tiles/Ton.svg" class="rt-tile">
+              </div>
+              <div class="rt-passport-card-desc">One Green, one Red, one White Dragon — plus any Honour Pair.</div>
+            </div>
+
+          </div>
+
+        </div><!-- /rules-passport -->
+
+        <!-- ══════════ SOUTH ROUND ══════════ -->
+        <div class="rules-section hidden" id="rules-south">
+
+          <p class="rdesc">South Round (Small Cards) gives each player a personal hand goal. Instead of building any valid hand, you must match your chosen card's exact pattern to win.</p>
+
+          <div class="rh2">How It Works</div>
+          <ul class="rt-list">
+            <li>At the start, each player is dealt <strong>3 random cards</strong> — choose 1 to keep.</li>
+            <li>Your card defines the exact tiles and structure your winning hand must follow.</li>
+            <li>Claiming a tile or declaring Mahjong with the wrong hand makes you <strong>dead</strong>.</li>
+            <li>Some cards restrict what you may claim: <em>All from Wall</em>, <em>No Pung</em>, <em>Last from Discard</em>, etc.</li>
+          </ul>
+
+          <div class="rh2">Exchange Phases</div>
+          <p class="rdesc">Three exchange phases happen before the draw phase begins.</p>
+          <ul class="rt-list">
+            <li><strong>Charleston</strong> — 3 rounds of direct tile swaps. All players simultaneously pass 3 tiles to their assigned partner. Partner pairings rotate each round (Round 1: E↔S &amp; N↔W · Round 2: E↔N &amp; S↔W · Round 3: E↔W &amp; S↔N).</li>
+            <li><strong>Tic Tac Toe</strong> — Each player passes one tile to each of the other three players (3 tiles total, one going to each opponent). East decides whether to run a second round.</li>
+            <li><strong>Walling Phase</strong> — Each player returns 3 tiles into the wall and immediately draws 3 fresh tiles from it. East decides whether to run a second round.</li>
+          </ul>
+
+          <div class="rh2">Scoring</div>
+          <ul class="rt-list">
+            <li><span class="rt-score-badge rt-score-500">500 pts</span> — Half Limit. Base score for standard cards.</li>
+            <li><span class="rt-score-badge rt-score-1000">1000 pts</span> — Full Limit. Earned by harder cards, or by meeting a special condition (e.g. concealed hand, own wind paired).</li>
+            <li><span class="rt-score-badge rt-score-2000">2000 pts</span> — Limit. Special prize hands. These cards are shown as deal options but <strong>cannot be selected</strong> — if you build one naturally, you earn the fixed prize.</li>
+          </ul>
+
+          <div class="rh2">Card Constraints</div>
+          <div class="rt-term-grid">
+            <div class="rt-term-row"><span class="rt-term">All from Wall</span><span class="rt-def">No Pung, Chow, or Kong claims — every tile must be drawn</span></div>
+            <div class="rt-term-row"><span class="rt-term">No Pung</span><span class="rt-def">Pung claims disabled (Chow/Kong may still apply)</span></div>
+            <div class="rt-term-row"><span class="rt-term">No Kong</span><span class="rt-def">Kong claims disabled</span></div>
+            <div class="rt-term-row"><span class="rt-term">Last from Discard</span><span class="rt-def">The winning 14th tile must be a claimed discard</span></div>
+            <div class="rt-term-row"><span class="rt-term">Concealed Pungs</span><span class="rt-def">All Pungs must be self-drawn — no claimed Pungs</span></div>
+          </div>
+
+          <div class="rh2">All South Round Cards</div>
+          <p class="rdesc" style="margin-bottom:4px;color:var(--text3);font-size:12px">Cards marked † cannot be selected — they are auto-awarded as Limit prizes if built naturally.</p>
+
+          <table class="rt-cards-table">
+            <thead><tr><th>Card</th><th>Hand Required</th><th>Score</th></tr></thead>
+            <tbody>
+              <!-- ── LIMIT 2000 ── -->
+              <tr><td><strong>Imperial Jade</strong> †</td><td>Pung of Green Dragons, three Pungs and a Pair of Green Bamboos (2, 3, 4, 6, 8).</td><td><span class="rt-score-badge rt-score-2000">2000</span></td></tr>
+              <tr><td><strong>Four Blessings</strong> †</td><td>Four Pungs/Kongs of all four Winds, plus any Pair.</td><td><span class="rt-score-badge rt-score-2000">2000</span></td></tr>
+              <tr><td><strong>Unique Wonder</strong> †</td><td>One each of 1s and 9s of every suit, one each of Winds and Dragons. Any one tile Paired. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-2000">2000</span></td></tr>
+              <tr><td><strong>Royal Ruby</strong> †</td><td>Pung of Red Dragons, three Pungs and a Pair of Red Bamboos (1, 5, 7, 9).</td><td><span class="rt-score-badge rt-score-2000">2000</span></td></tr>
+              <tr><td><strong>Lily of the Valley</strong> †</td><td>Pung of Green Dragons, Pung of White Dragons, two Pungs and a Pair of Green Bamboos (2, 3, 4, 6, 8).</td><td><span class="rt-score-badge rt-score-2000">2000</span></td></tr>
+              <tr><td><strong>Red Lily</strong> †</td><td>Pung of Red Dragons, Pung of White Dragons, two Pungs and a Pair of Red Bamboos (1, 5, 7, 9).</td><td><span class="rt-score-badge rt-score-2000">2000</span></td></tr>
+              <tr><td><strong>Buried Treasure-D</strong> †</td><td>Four concealed Pungs and a Pair — any mix. <span class="rt-constraint">All from wall</span></td><td><span class="rt-score-badge rt-score-2000">2000</span></td></tr>
+              <tr><td><strong>Willingdon Club</strong> †</td><td>One each of G/R/W Dragon; one each of N/E/W/S Wind; 8 Characters; 1, 2 Bamboo; two 1 Circles; one 9, 7 Circle. <span class="rt-constraint">All from wall</span></td><td><span class="rt-score-badge rt-score-2000">2000</span></td></tr>
+              <!-- ── 1000 ── -->
+              <tr><td><strong>Hitler's Blunder</strong></td><td>A Pung of Dragons, one each Wind, and a Run of 1–7 in any one suit. No pair. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Heavenly Twins</strong></td><td>Seven Pairs, all in one numbered suit only. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Apple Blossom</strong></td><td>Pung of White Dragon, Pair of Green Dragon, and 3 Mixed Runs.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Red Lantern</strong></td><td>Pung of Red Dragons, Pung of own Wind, Run of 1–7 in one suit. One Run tile Paired.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Mixed Blossom</strong></td><td>Pung of Red Dragon + Pair of Green Dragon (or vice-versa) with 3 Mixed Runs.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Eternal Triangle</strong></td><td>One each of Winds, one each of Dragons, a Pair in each suit. One Honour tile must be Paired (doubled).</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Mixed Pung</strong></td><td>Four Pungs and a Pair in any/all three suits (Winds/Dragons allowed). <span class="rt-constraint">All from wall</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Roberts</strong></td><td>1 Red Dragon + 1 Green Dragon (or Pair of White Dragons) with 4 Mixed Runs. <span class="rt-constraint">All from wall</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Gertie's Garter</strong></td><td>Run of 1–7 in exactly two suits. No pair (14 tiles). <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Sparrows' Sanctuary</strong></td><td>Two Pairs of 1 Bamboo plus one Pair each of Green Bamboos 2, 3, 4, 6, 8. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Greta's Garden</strong></td><td>One each Wind, one each Dragon, and a Run of 1–7 in one suit. No pair (14 tiles). <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>A Run, A Pung, A Pair</strong></td><td>Run of 1–9, a Pung, and a Pair — all in one suit. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>All Pair Jade Hand</strong></td><td>Seven Pairs from Green Bamboos (2,3,4,6,8) and Green Dragon only. Must include Pair of Green Dragons + one Pair of each Green Bamboo; one pair repeated. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Buried Treasure</strong></td><td>One suit and/or Winds/Dragons. Runs and Pungs OK but all 14 tiles from wall. No Kongs. <span class="rt-constraint">All from wall</span> <span class="rt-constraint">No Kong</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>All Winds &amp; Dragons</strong></td><td>Four Pungs/Kongs and a Pair composed entirely of Winds and Dragons.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Golden Staircase</strong></td><td>Run of 1–9 in one suit, a Concealed Pung of Winds/Dragons, and a Pair of Winds/Dragons. Last tile from discard (not the Pung). <span class="rt-constraint">Last from discard</span> <span class="rt-constraint">Concealed Pungs</span> <span class="rt-constraint">No Pung</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>All Pair Ruby Jade Hand</strong></td><td>Seven Pairs. Must include Pair Red Dragon, Pair Green Dragon, Pair of a Red Bamboo (1,5,7,9), Pair of a Green Bamboo (2,3,4,6,8). Remaining 3 pairs from bamboos or dragons.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Ringlet</strong></td><td>Any Pung, one Pure Run, one Mixed Run, one Crochet and one Knit Pair. <span class="rt-constraint">All from wall</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Ordinary Suit Hand</strong></td><td>Four Pungs/Kongs in one suit only (Winds/Dragons allowed), one optional Run and a Pair.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Silly Bee</strong></td><td>A Run in each suit, one Mixed Run and any Pair — except 1s or 9s.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Western Command</strong></td><td>Any three Pungs, one Run and any Pair.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>All Honour Hand</strong></td><td>Four Pungs and a Pair of 1s, 9s, Winds and/or Dragons. Numbered tiles must all be from one suit.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Heads &amp; Tails</strong></td><td>Four Pungs of 1s and 9s (any mix of suits) and a Pair of any Wind.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Purity Hand</strong></td><td>Four Pungs and a Pair in one numbered suit only.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>All Pair Major Hand</strong></td><td>Seven Pairs of Majors only (1s, 9s, Winds, Dragons). <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Chinese Odds</strong></td><td>One suit only. Four Pungs and a Pair of odd tiles (1, 3, 5, 7, 9).</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Windy Dragons</strong></td><td>Two Pungs of Dragons and one Pair of each of the four Winds. Dragon Pungs may be claimed; Wind Pairs must come from wall.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Gates of Heaven</strong></td><td>One suit only. Pung of 1s, Pung of 9s, Run from 2 to 8, and a Pair of any Run tile (2–8).</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Hovering Angels</strong></td><td>Pung of own Wind or round Wind (South), Pair of any Dragon and a Run in each suit.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Windy Wonders</strong></td><td>A Pung of one Wind and a Pair of another Wind with 3 Mixed Runs.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Dragon Fly II</strong></td><td>A Pung of one Dragon and one each of the other two Dragons with 3 Mixed Runs.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Seventh Heaven</strong></td><td>Run of 1–7 in one suit, one each of all four Winds and all three Dragons. No pair (14 tiles).</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Windy Chee</strong></td><td>All four Winds plus one Wind Paired (own Wind or round Wind = South), and a Run in each suit.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Three Scholars</strong></td><td>Three Pungs/Kongs of all three Dragons, plus one Pung/Run and a Pair of any suit or Wind.</td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <tr><td><strong>Wriggly Snake</strong></td><td>One suit only. Run of 1–9, one each of the four Winds, and any one tile Paired. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-1000">1000</span></td></tr>
+              <!-- ── 500 (with possible 1000) ── -->
+              <tr><td><strong>Windy Chows</strong></td><td>A Run in each suit, one each of the Winds plus one Wind Paired. Own Wind paired = 1000 pts.</td><td><span class="rt-score-badge rt-score-500">500–1000</span></td></tr>
+              <tr><td><strong>Three Philosophers</strong></td><td>One each of Dragons, a Pair of Winds and a Run in each suit. Own Wind paired = 1000 pts. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-500">500–1000</span></td></tr>
+              <tr><td><strong>Dragon Fly I</strong></td><td>One each of three Dragons, a Pung in each suit, and a Pair of any suited tile. Concealed = 1000 pts.</td><td><span class="rt-score-badge rt-score-500">500–1000</span></td></tr>
+              <tr><td><strong>Windy Nines</strong></td><td>Pungs/Kongs of 9s in all three suits, one each Wind plus any Wind Paired. Concealed = 1000 pts.</td><td><span class="rt-score-badge rt-score-500">500–1000</span></td></tr>
+              <tr><td><strong>Windy Ones</strong></td><td>Pungs of 1s in all three suits, one each Wind plus any Wind Paired. Concealed = 1000 pts.</td><td><span class="rt-score-badge rt-score-500">500–1000</span></td></tr>
+              <tr><td><strong>All Pair Hand</strong></td><td>Seven Pairs in one numbered suit with Winds and/or Dragons. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-500">500</span></td></tr>
+              <tr><td><strong>Dirty Pairs</strong></td><td>Any seven pairs — no suit restrictions.</td><td><span class="rt-score-badge rt-score-500">500</span></td></tr>
+              <tr><td><strong>Bomb Shell</strong></td><td>3 Runs in 3 suits, one each of the Dragons and a Pair of Winds. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-500">500</span></td></tr>
+              <tr><td><strong>Little Robert</strong></td><td>Three Runs, a Pung and a Pair in one suit only. Own Wind pair allows last-from-discard; otherwise all from wall.</td><td><span class="rt-score-badge rt-score-500">500</span></td></tr>
+              <tr><td><strong>Triple Knitting (Crochet)</strong></td><td>Four Crochets (same number, all 3 suits) and a Knit Pair (same number, 2 suits). <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-500">500</span></td></tr>
+              <tr><td><strong>Little Bastard</strong></td><td>A Run in each suit, one Mixed Run and a Pair of 1s or 9s only. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-500">500</span></td></tr>
+              <tr><td><strong>Knitting</strong></td><td>Seven Knit Pairs in exactly two numbered suits. All seven knits use the same two suits. <span class="rt-constraint">Last from discard</span></td><td><span class="rt-score-badge rt-score-500">500</span></td></tr>
+            </tbody>
+          </table>
+
+        </div><!-- /rules-south -->
+
+        <!-- ══════════ WEST & NORTH ══════════ -->
+        <div class="rules-section hidden" id="rules-westNorth">
+
+          <div class="rh2">West Round — Goulash</div>
+          <p class="rdesc">Goulash strips away Chows, Mixed Chows, and Crochets. Only <strong>Pungs and Kongs</strong> are allowed. Every tile in your hand and sets must come from a single category — your hand type determines your bonus doubles.</p>
+
+          <div class="rh2">Hand Categories</div>
+          <div class="rt-hand-cats">
+            <div class="rt-hand-cat">
+              <div class="rt-cat-name">Terminal</div>
+              <div class="rt-hand-cat-desc">All tiles are 1s and 9s (any suits). <strong>Fixed score — ignores all other doubles.</strong></div>
+              <div class="rt-hand-cat-score">Winner: 5,000 pts · Calling: 2,500 pts</div>
+            </div>
+            <div class="rt-hand-cat">
+              <div class="rt-cat-name">Honour</div>
+              <div class="rt-hand-cat-desc">All Winds and Dragons — no numbered tiles.</div>
+              <div class="rt-hand-cat-score">+3 doubles base</div>
+            </div>
+            <div class="rt-hand-cat">
+              <div class="rt-cat-name">Ordinary</div>
+              <div class="rt-hand-cat-desc">One numbered suit only — no Honours.</div>
+              <div class="rt-hand-cat-score">+3 doubles base</div>
+            </div>
+            <div class="rt-hand-cat">
+              <div class="rt-cat-name">Major</div>
+              <div class="rt-hand-cat-desc">One numbered suit, but only 1s and 9s from that suit, combined with Honours.</div>
+              <div class="rt-hand-cat-score">+3 doubles base</div>
+            </div>
+            <div class="rt-hand-cat">
+              <div class="rt-cat-name">Mixed</div>
+              <div class="rt-hand-cat-desc">One numbered suit with Honours (2–8 tiles present). Must have ≥ 3 eligibility doubles to score.</div>
+              <div class="rt-hand-cat-score">Needs ≥ 3 eligibility doubles</div>
+            </div>
+            <div class="rt-hand-cat">
+              <div class="rt-cat-name" style="color:#e05a5a">Dirty ✕</div>
+              <div class="rt-hand-cat-desc rt-invalid">Tiles from more than one numbered suit — <strong>invalid hand, cannot win.</strong></div>
+            </div>
+          </div>
+
+          <div class="rh2">Base Points Per Set</div>
+          <table class="rt-pts-table">
+            <thead><tr><th>Set</th><th>Minor exposed</th><th>Minor concealed</th><th>Major exposed</th><th>Major concealed</th></tr></thead>
+            <tbody>
+              <tr><td>Pung</td><td>2</td><td>4</td><td>4</td><td>8</td></tr>
+              <tr><td>Kong</td><td>8</td><td>16</td><td>16</td><td>32</td></tr>
+            </tbody>
+          </table>
+          <p class="rdesc" style="font-size:12px;color:var(--text3)">Major = 1, 9, Wind, or Dragon. Minor = numbered 2–8. Major pair: +2 pts. Each Flower/Season: +4 pts. Mahjong bonus: +20 pts.</p>
+
+          <div class="rh2">Doubles Bonuses</div>
+          <ul class="rt-list">
+            <li>Hand category (Honour / Ordinary / Major): <strong>+3 doubles</strong></li>
+            <li>Each Dragon Pung/Kong: <strong>+1 double</strong> · All three Dragons: <strong>+4 doubles</strong></li>
+            <li>Three Wind Pungs/Kongs: <strong>+1</strong> · Four Winds: <strong>+2</strong> (or +7 with a Dragon Pair)</li>
+            <li>Own Wind Pung/Kong: <strong>+1</strong> · Round Wind Pung/Kong: <strong>+1</strong></li>
+            <li>3 concealed Pungs: <strong>+1</strong> · 4 concealed Pungs: <strong>+2</strong></li>
+            <li>3 concealed Kongs: <strong>+3</strong> · 4 concealed Kongs: <strong>+4</strong></li>
+            <li>3 exposed Kongs: <strong>+2</strong> · 4 exposed Kongs: <strong>+3</strong></li>
+            <li>Own Flower or Season: <strong>+1</strong> · Round Flower or Season: <strong>+1</strong></li>
+            <li>Complete Bouquet (4 Flowers or 4 Seasons): <strong>+3</strong></li>
+            <li>Fully concealed Mahjong: <strong>+3</strong></li>
+            <li>Last tile from wall: <strong>+1</strong></li>
+            <li>Earth Blessing (first discard completes hand): <strong>+8</strong></li>
+            <li>Heaven Blessing (East wins with starting hand): <strong>+9</strong></li>
+          </ul>
+
+          <div class="rt-note"><strong>How Goulash scoring settles:</strong> Every player's hand is scored independently. Non-winners pay each other player's hand score to them directly. Your net result against each opponent equals the difference between your two scores — the higher scorer collects, the lower scorer pays.</div>
+
+          <div class="rt-divider"></div>
+
+          <div class="rh2">North Round — Goulash with Jokers</div>
+          <p class="rdesc">North Round follows all the same Goulash rules as West Round, with one addition: <strong>East picks a Joker number</strong> (2–8) at the start. Every tile of that value across all three suits becomes a wild Joker for the entire round.</p>
+
+          <div class="rh2">Joker Rules</div>
+          <ul class="rt-list">
+            <li>East chooses any number from <strong>2 to 8</strong> before the round begins.</li>
+            <li>All tiles of that number (Characters, Bamboo, Circles) become <strong>wild Jokers</strong> — they can stand in for any tile.</li>
+            <li>A Joker tile can substitute within a Pung, Kong, or as part of any valid set structure.</li>
+            <li>Each Joker tile of a given suit can only be <strong>used once</strong> — you cannot use two Jokers from the same suit in a single set.</li>
+            <li>The current Joker number is shown in the game header — tap the info button to see it.</li>
+            <li>All other Goulash rules (hand categories, base points, doubles) apply identically.</li>
+          </ul>
+
+        </div><!-- /rules-westNorth -->
+
+      </div><!-- /rules-content -->
+    </main>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="gameScreen" class="hidden">
+    <header>
+      <div class="header-left">
+        <div class="header-logo">
+          <img src="/images/brand/mahjo-icon.png" class="header-brand-logo" alt="Mahjo">
+        </div>
+        <button type="button" class="return-home-btn" onclick="returnToGameLobby()">Exit Game</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="round-pill" id="roundBadge">East Round · Game 1</div>
+        <button class="btn btn-outline" id="passportGuideBtn" onclick="togglePassportOptions()" style="display:none;font-size:11px;padding:5px 10px;">Passport Options</button>
+        <button class="btn btn-outline" id="southCardGuideBtn" onclick="toggleSouthCardView()" style="display:none;font-size:11px;padding:5px 10px;">My Card</button>
+        <button class="btn btn-outline" id="northWestJokerBtn" onclick="showNorthWestJokerInfo()" style="display:none;font-size:11px;padding:5px 10px;">Joker</button>
+        <div class="wall-pill">🀫 <span id="wallCount">—</span></div>
+      </div>
+      <div class="header-actions">
+        <div style="font-size:13px;color:var(--text3);font-weight:600;">Classic Traditional</div>
+        <button type="button" class="settings-btn" onclick="openSettings()" aria-label="Open settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <div class="game-main">
+      <div class="game-wrap">
+
+        <!-- TOP North -->
+        <div class="player-panel top" id="panel-north">
+          <div class="bonus-row" id="bonus-north" style="flex-shrink:0;margin-right:6px;"></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+            <div class="hand-row" id="hand-north"></div>
+            <div class="displayed-row" id="disp-north"></div>
+          </div>
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px;margin-left:6px;">
+            <div class="wind-chip" id="wchip-north">北</div>
+            <div class="player-name" id="pname-north">North</div>
+            <div class="player-score">Score: <span id="score-north">0</span></div>
+          </div>
+        </div>
+
+        <!-- LEFT East -->
+        <div class="player-panel left" id="panel-east">
+          <div class="wind-chip" id="wchip-east">東</div>
+          <div class="player-name" id="pname-east">East</div>
+          <div class="player-score">Score: <span id="score-east">0</span></div>
+          <div class="bonus-row" id="bonus-east"></div>
+          <div class="hand-row" id="hand-east"></div>
+          <div class="displayed-row" id="disp-east"></div>
+        </div>
+
+        <!-- CENTER -->
+        <div class="center-table">
+          <div class="discard-pool" id="discardPool"></div>
+        </div>
+
+        <!-- RIGHT West -->
+        <div class="player-panel right" id="panel-west">
+          <div class="wind-chip" id="wchip-west">西</div>
+          <div class="player-name" id="pname-west">West</div>
+          <div class="player-score">Score: <span id="score-west">0</span></div>
+          <div class="bonus-row" id="bonus-west"></div>
+          <div class="hand-row" id="hand-west"></div>
+          <div class="displayed-row" id="disp-west"></div>
+        </div>
+
+        <!-- BOTTOM South -->
+        <div class="player-panel bottom active" id="panel-south">
+          <div style="display:flex;align-items:flex-end;width:100%;gap:6px;flex:1;">
+            <div class="bonus-row" id="bonus-south" style="flex-shrink:0;align-self:flex-start;"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:3px;align-items:center;">
+              <div class="exchange-panel hidden" id="exchangePanel">
+                <div class="exchange-section exchange-section-incoming">
+                  <div class="exchange-section-slots" id="exchangeIncomingPanel"></div>
+                </div>
+                <div class="exchange-section exchange-section-outgoing">
+                  <div class="exchange-section-slots" id="exchangeOutgoingPanel" ondragover="exchangeDragOver(event)" ondragleave="exchangeDragLeave(event)" ondrop="exchangeDrop(event)"></div>
+                </div>
+              </div>
+              <div class="displayed-row" id="disp-south"></div>
+              <div class="hand-row draggable" id="hand-south"></div>
+            </div>
+            <div
+              style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px;align-self:flex-end;">
+              <div class="wind-chip active" id="wchip-south">南</div>
+              <div class="player-name you" id="pname-south">You (South)</div>
+              <div class="player-score">Score: <span id="score-south">0</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CHAT PANEL -->
+      <div class="chat-panel collapsed" id="chatPanel">
+        <div class="chat-header-wrapper">
+          <div class="chat-header">
+            <span class="chat-header-label">Chat</span>
+            <button class="chat-toggle" id="chatToggle" onclick="toggleChat()" title="Toggle chat">
+              <svg class="icon-chat" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="chat-tabs">
+            <button class="chat-tab active" onclick="switchTab('chat')">Chat</button>
+            <button class="chat-tab" onclick="switchTab('log')">Game Log</button>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-messages hidden" id="logMessages"></div>
+        <div class="chat-input-row">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Say something..." maxlength="100">
+          <button class="chat-send" onclick="sendChat()">→</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ACTION BAR -->
+    <div class="action-bar">
+      <div class="action-left">
+        <div class="action-hint" id="actionHint">Your turn</div>
+      </div>
+      <div class="action-center">
+        <button class="btn btn-outline" id="btnDraw" onclick="humanDraw()">Draw</button>
+        <button class="btn btn-outline" id="btnBuy" onclick="humanBuy()" disabled>Buy</button>
+        <button class="btn btn-outline" id="btnDiscard" onclick="humanDiscard()" disabled>Discard</button>
+        <button class="btn btn-outline" id="btnClaim" onclick="humanClaim()" disabled>Claim</button>
+        <button class="btn btn-outline" id="btnPung" onclick="humanPung()" disabled>Pung</button>
+        <button class="btn btn-outline" id="btnKong" onclick="humanKong()" disabled>Kong</button>
+        <button class="btn btn-outline" id="btnQuint" onclick="humanQuint()" disabled>Quint</button>
+        <button class="btn btn-outline" id="btnSextet" onclick="humanSextet()" disabled>Sextet</button>
+        <button class="btn btn-outline" id="btnJokerExchange" onclick="humanJokerExchange()" disabled>Joker Exchange</button>
+        <button class="btn btn-outline" id="btnChow" onclick="humanChow()" disabled>Chow</button>
+        <button class="btn btn-outline" id="btnPass" onclick="humanPass()" style="display:none;">Pass</button>
+      </div>
+      <div class="action-right">
+        <div class="status-area" id="statusArea"></div>
+        <button class="btn btn-mahjong" id="btnMahjong" onclick="humanMahjong()" disabled>🀄 Mahjong!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHOW PICKER OVERLAY -->
+  <div class="overlay hidden" id="chowPickerOverlay">
+    <div class="modal-box" style="max-width:420px;text-align:center;">
+      <h2>Choose a Chow</h2>
+      <p>You have multiple valid sequences. Pick one:</p>
+      <div id="chowPickerOptions" class="modal-actions" style="flex-direction:column;gap:14px;margin-top:18px;"></div>
+      <div class="modal-actions" style="margin-top:18px;">
+        <button class="btn btn-outline" onclick="cancelChowPicker()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAHJONG DECLARING WAIT OVERLAY (shown to other players) -->
+  <div class="overlay hidden" id="mahjongWaitOverlay">
+    <div class="modal-box" style="max-width:420px;text-align:center;">
+      <div style="font-size:48px;margin-bottom:12px;">🀄</div>
+      <h2 id="mahjongWaitTitle">Player is declaring Mahjong!</h2>
+      <p id="mahjongWaitMsg">Arranging tiles&hellip; please wait.</p>
+      <span class="mj-decl-banner-dots" style="font-size:20px;"><span>.</span><span>.</span><span>.</span></span>
+    </div>
+  </div>
+
+  <!-- DEAD HAND OVERLAY — normal east round -->
+  <div class="overlay hidden" id="deadHandOverlay">
+    <div class="modal-box" style="max-width:420px;text-align:center;">
+      <div style="font-size:48px;margin-bottom:12px;">❌</div>
+      <h2 id="deadHandTitle">Invalid Hand!</h2>
+      <p id="deadHandMsg">Your arrangement was invalid. You are now dead and cannot win this round.</p>
+      <p style="color:#888;font-size:0.9em;margin-top:8px;">The game continues&hellip;</p>
+    </div>
+  </div>
+
+  <!-- DEAD HAND OVERLAY — passport round -->
+  <div class="overlay hidden" id="passportDeadOverlay">
+    <div class="modal-box" style="max-width:420px;text-align:center;">
+      <div style="font-size:48px;margin-bottom:12px;">🛂</div>
+      <h2 id="passportDeadTitle">Passport Not Met!</h2>
+      <p id="passportDeadMsg">Your hand does not satisfy the declared passport.</p>
+      <p id="passportDeadReason" style="color:var(--rose);font-size:0.88em;margin-top:6px;font-weight:600;"></p>
+      <p style="color:#888;font-size:0.9em;margin-top:8px;">The game continues&hellip;</p>
+    </div>
+  </div>
+
+  <!-- MAHJONG DECLARING BANNER -->
+  <div id="mahjongDeclBanner" class="mj-decl-banner">
+    <span class="mj-decl-banner-icon">🀄</span>
+    <span><strong id="mahjongDeclBannerName">Player</strong> is declaring Mahjong&hellip; arranging tiles</span>
+    <span class="mj-decl-banner-dots"><span>.</span><span>.</span><span>.</span></span>
+  </div>
+
+
+
+  <!-- MAHJONG DECLARATION POPUP -->
+  <div class="overlay hidden" id="mahjongDeclOverlay">
+    <div class="modal-box mahjong-decl-modal">
+      <div class="mahjong-decl-head">
+        <h2>Declare Mahjong?</h2>
+      </div>
+
+      <div class="mahjong-decl-body">
+        <div id="passportModule" class="passport-decl-panel hidden">
+          <div class="passport-decl-title">Arrange Passport</div>
+          <p class="passport-decl-copy">Select the passport you built.</p>
+          <select id="passportDropdown" class="passport-decl-select" onchange="onPassportChange()">
+            <option value="">No passport selected</option>
+            <optgroup label="9-Card Combinations">
+              <option value="three_chows_diff_suits">Three Chows - 3 Different Suits</option>
+              <option value="three_chows_same_suit">Three Chows - Same Suit</option>
+              <option value="three_mixed_chows">Three Mixed Chows</option>
+            </optgroup>
+            <optgroup label="6-Card Combinations">
+              <option value="three_pairs_same_suit">Three Pairs - Same Suit</option>
+              <option value="three_pairs_diff_suits">Three Pairs - 3 Different Suits</option>
+              <option value="three_knits_same_two_suits">Three Knits - Same Two Suits</option>
+            </optgroup>
+            <optgroup label="5-Card Combinations">
+              <option value="honour_pung_honour_pair">Honour Pung + Honour Pair</option>
+              <option value="news_plus_wind">NEWS + Another Wind</option>
+              <option value="grw_honour_pair">GRW + Honour Pair</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <p id="mahjongDeclInstruction" class="mahjong-decl-instruction">Drag tiles from your hand into the slots.</p>
+
+        <div id="declSetsContainer" class="decl-sets-container"></div>
+
+        <div class="decl-hand-area">
+          <div class="decl-hand-label">Your remaining tiles</div>
+          <div id="declHandTiles" class="decl-hand-tiles"></div>
+        </div>
+      </div>
+
+      <div class="modal-actions mahjong-decl-actions">
+        <button class="btn btn-rose" onclick="confirmMahjongDecl()">Declare Mahjong</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PASSPORT OPTIONS MODAL -->
+  <div class="overlay hidden" id="passportOptionsOverlay">
+    <div class="modal-box passport-options-modal-box" style="max-width:860px;width:96%;padding:24px 28px 20px;">
+      <button onclick="togglePassportOptions()" class="po-close-btn" aria-label="Close">✕</button>
+      <h2 style="margin-bottom:4px;font-size:22px;">🔑 Passport Options</h2>
+      <p style="font-size:11px;color:var(--text3);margin-bottom:10px;">Valid passport combinations with sample tile layouts.</p>
+      <div id="passportOptionsContent"></div>
+    </div>
+  </div>
+
+  <!-- WIN MODAL -->
+  <div class="overlay hidden" id="winOverlay">
+    <div class="modal-box" style="max-width:640px;">
+      <h2 id="winTitle">🀄 Mahjong!</h2>
+      <p id="winMsg"></p>
+      <div id="winHandSection" class="win-hand-section hidden">
+        <div class="win-hand-label">Winning Hand</div>
+        <div id="winHandTiles" class="win-hand-tiles"></div>
+      </div>
+      <table class="score-table" id="scoreTable"></table>
+      <div id="westScoreBreakdown" class="west-score-breakdown hidden"></div>
+      <div class="modal-actions">
+        <button class="btn btn-rose" onclick="nextGame()">Next Game →</button>
+        <button class="btn btn-outline" onclick="newFullGame()">Return to Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUTH ROUND CARD SELECTION OVERLAY -->
+  <div class="overlay hidden" id="southCardSelectOverlay">
+    <div class="modal-box south-card-select-modal" style="position:relative;">
+      <button id="southCardCloseX" onclick="hideSouthCardSelectOverlay()" style="display:none;position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;line-height:1;cursor:pointer;color:var(--text3);" aria-label="Close">&times;</button>
+      <h2 id="southCardSelectTitle">Choose Your Card</h2>
+      <p id="southCardSelectMsg">Pick the hand you will build this round. Your opponents cannot see your choice.</p>
+      <div id="southCardOptionsList" class="south-card-options-list"></div>
+    </div>
+  </div>
+
+  <!-- SOUTH ROUND DEALER PROMPT OVERLAY -->
+  <div class="overlay hidden" id="southDealerPromptOverlay">
+    <div class="modal-box south-prompt-modal">
+      <div class="south-prompt-kicker">South Round</div>
+      <h2 id="southDealerPromptTitle">Phase Prompt</h2>
+      <p id="southDealerPromptMsg">Do you want to proceed?</p>
+      <div class="modal-actions south-prompt-actions">
+        <button class="btn btn-outline" onclick="submitDealerDecision('no')">No / Stop</button>
+        <button class="btn btn-rose" onclick="submitDealerDecision('yes')">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="overlay hidden" id="settingsOverlay">
+    <div class="modal-box settings-modal">
+      <button type="button" class="po-close-btn" onclick="closeSettings()" aria-label="Close settings">✕</button>
+      <h2>Settings</h2>
+      <div class="settings-sections">
+        <section class="settings-section">
+          <div class="settings-section-head">
+            <div>
+              <div class="settings-label">Sounds</div>
+              <div class="settings-copy">Tile clicks, calls, alerts, and win effects.</div>
+            </div>
+            <button type="button" class="settings-toggle" id="settingsSoundToggle" onclick="toggleSettingsSound()" aria-pressed="false">
+              <span class="settings-toggle-icon">🔊</span>
+              <span class="settings-toggle-text">On</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-label">Theme</div>
+          <div class="settings-copy settings-coming-soon">Coming soon</div>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-label">Bot Difficulty</div>
+          <div class="settings-copy">Sets the bot strength for games you start.</div>
+          <div class="settings-difficulty-grid" role="radiogroup" aria-label="Bot difficulty">
+            <button type="button" class="settings-choice-card" data-bot-difficulty-option="easy" onclick="selectBotDifficulty('easy')" aria-pressed="false">
+              Easy
+            </button>
+            <button type="button" class="settings-choice-card" data-bot-difficulty-option="medium" onclick="selectBotDifficulty('medium')" aria-pressed="false">
+              Medium
+            </button>
+            <button type="button" class="settings-choice-card" data-bot-difficulty-option="hard" onclick="selectBotDifficulty('hard')" aria-pressed="true">
+              Hard
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="overlay hidden" id="profileOverlay">
+    <div class="modal-box profile-modal">
+      <button type="button" class="po-close-btn" onclick="closeProfile()" aria-label="Close profile">✕</button>
+      <div class="profile-head">
+        <img class="profile-avatar" id="profileAvatar" src="" alt="Profile photo">
+        <div>
+          <div class="profile-display-name" id="profileName"></div>
+          <div class="profile-email" id="profileEmail"></div>
+        </div>
+      </div>
+      <div class="profile-stats-grid">
+        <div class="profile-stat">
+          <div class="profile-stat-value" id="profileStatPoints">0</div>
+          <div class="profile-stat-label">Total Points</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-value" id="profileStatPlayed">0</div>
+          <div class="profile-stat-label">Games Played</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-value" id="profileStatWon">0</div>
+          <div class="profile-stat-label">Games Won</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-value" id="profileStatRate">0%</div>
+          <div class="profile-stat-label">Win Rate</div>
+        </div>
+      </div>
+      <div class="profile-section">
+        <div class="profile-section-title">Recent Form</div>
+        <div class="profile-mini-grid">
+          <div class="profile-mini-stat"><span id="profileStatDraws">0</span><small>Draws</small></div>
+          <div class="profile-mini-stat"><span id="profileStatAbandoned">0</span><small>Left Early</small></div>
+          <div class="profile-mini-stat"><span id="profileStatSelfDraw">0</span><small>Self-Draw Wins</small></div>
+          <div class="profile-mini-stat"><span id="profileStatDiscardWin">0</span><small>Discard Wins</small></div>
+        </div>
+      </div>
+      <div class="profile-section">
+        <div class="profile-section-title">Modes</div>
+        <div class="profile-mode-list" id="profileModeList"></div>
+      </div>
+      <div class="profile-section">
+        <div class="profile-section-title">Table Style</div>
+        <div class="profile-action-grid">
+          <div><span id="profileActionPungs">0</span><small>Pungs</small></div>
+          <div><span id="profileActionChows">0</span><small>Chows</small></div>
+          <div><span id="profileActionKongs">0</span><small>Kongs</small></div>
+          <div><span id="profileActionWrong">0</span><small>Wrong Mahjong</small></div>
+        </div>
+        <div class="profile-detail-list">
+          <div class="profile-detail-row">
+            <span>Draws / Discards</span>
+            <strong id="profileActionDrawDiscard">0 / 0</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Buys</span>
+            <strong id="profileActionBuys">0</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Claim / Self Kongs</span>
+            <strong id="profileActionKongTypes">0 / 0</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Concealed / Exposed Kongs</span>
+            <strong id="profileActionKongExposure">0 / 0</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Flowers / Seasons</span>
+            <strong id="profileActionBonus">0 / 0</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Dealt Winning Discard</span>
+            <strong id="profileDealtWinningDiscard">0</strong>
+          </div>
+        </div>
+      </div>
+      <div class="profile-section profile-special-section">
+        <div class="profile-section-title">Special Rounds</div>
+        <div class="profile-special-grid">
+          <div><span id="profilePassportWins">0</span><small>Passport Wins</small></div>
+          <div><span id="profileSouthWins">0</span><small>South Wins</small></div>
+          <div><span id="profileWestWins">0</span><small>West Wins</small></div>
+          <div><span id="profileNorthWestWins">0</span><small>North (West) Wins</small></div>
+        </div>
+        <div class="profile-detail-list">
+          <div class="profile-detail-row">
+            <span>Most Used Passport</span>
+            <strong id="profileMostPassport">—</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Top South Card</span>
+            <strong id="profileTopSouthCard">—</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Best West Hand</span>
+            <strong id="profileBestWestHand">—</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Top North (West) Joker</span>
+            <strong id="profileTopNorthWestJoker">—</strong>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button onclick="signOutUser()" class="btn btn-outline">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+
+  <script src="capacitor.js"></script>
+  <script src="js/app-config.js?v=1"></script>
+  <script id="socketio-script"></script>
+  <script>
+    (function() {
+      var script = document.getElementById('socketio-script');
+      if (script && window.MAHJO_CONFIG) {
+        script.src = window.MAHJO_CONFIG.urlFor('/socket.io/socket.io.js');
+      }
+    })();
+  </script>
+  <script src="js/tiles.js?v=18"></script>
+  <script src="js/engine.js?v=4"></script>
+  <script src="js/rounds.js?v=2"></script>
+  <script src="js/round-classic.js?v=1"></script>
+  <script src="js/round-passport.js?v=2"></script>
+  <script src="js/round-south.js?v=1"></script>
+  <script src="js/round-west.js?v=1"></script>
+  <script src="js/american-cards.js?v=1"></script>
+  <script src="js/american.js?v=1"></script>
+  <script src="js/round-american.js?v=1"></script>
+  <!-- North (East) is parked for now; keep the file in the repo but do not load/register it. -->
+  <!-- <script src="js/round-north-east.js?v=1"></script> -->
+  <script src="js/round-north-west.js?v=1"></script>
+  <script src="js/passport.js?v=3"></script>
+  <script src="js/west.js?v=1"></script>
+  <script src="js/north-west.js?v=1"></script>
+  <script src="js/south-cards.js?v=3"></script>
+  <script src="js/south.js?v=12"></script>
+  <script src="js/fx.js?v=10"></script>
+  <script src="js/render.js?v=20"></script>
+  <script src="js/client-v2.js?v=23"></script>
+  <script src="js/firebase-auth.js?v=6"></script>
+
+  <!-- Service Worker registration -->
+  <script>
+    if ('serviceWorker' in navigator && !(window.MAHJO_CONFIG && window.MAHJO_CONFIG.isNativeShell())) {
+      // Handle automatic updates
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        // Only auto-reload if we are on the lobby screen to avoid interrupting a game
+        const gameScreen = document.getElementById('gameScreen');
+        if (gameScreen && gameScreen.classList.contains('hidden')) {
+          window.location.reload();
+        }
+      });
+
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => {
+            // Check immediately, then every 5 minutes while the app is open
+            reg.update();
+            setInterval(() => reg.update(), 5 * 60 * 1000);
+          })
+          .catch(err => console.warn('SW registration failed:', err));
+      });
+    }
+  </script>
+
+  <!-- iOS "Add to Home Screen" nudge -->
+  <!-- Only shown on iOS Safari when not already running as a standalone PWA -->
+  <div id="ios-nudge" role="banner" aria-live="polite">
+    <div id="ios-nudge-icon">
+      <!-- iOS share icon (box with arrow pointing up) -->
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+        <polyline points="16 6 12 2 8 6"/>
+        <line x1="12" y1="2" x2="12" y2="15"/>
+      </svg>
+    </div>
+    <div id="ios-nudge-body">
+      <strong>Install Mahjo</strong>
+      Tap
+      <span id="ios-nudge-share">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+          <polyline points="16 6 12 2 8 6"/>
+          <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+      </span>
+      <span id="ios-nudge-location">at the bottom of your screen</span>,
+      then <strong style="font-weight:700">"Add to Home Screen"</strong>
+    </div>
+    <button id="ios-nudge-close" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'mahjo-nudge-dismissed';
+      var ua = navigator.userAgent;
+
+      // iPhone/iPod report "iPhone"/"iPod" in the UA.
+      // iPadOS 13+ masquerades as macOS — detect it via touch points instead.
+      var isIOS = /iphone|ipod/i.test(ua) ||
+                  /ipad/i.test(ua) ||
+                  (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+      // Must be Safari — exclude Chrome (CriOS), Firefox (FxiOS), Edge (EdgiOS), Opera
+      var isSafari = /safari/i.test(ua) && !/crios|fxios|edgios|opios/i.test(ua);
+
+      // Already installed — running in standalone mode
+      var isStandalone = window.navigator.standalone === true;
+
+      // Already dismissed in a previous visit
+      var dismissed = localStorage.getItem(STORAGE_KEY);
+
+      if (!isIOS || !isSafari || isStandalone || dismissed) return;
+
+      // iPad: Share button is in the top toolbar.
+      // iPhone: Share button is in the bottom toolbar.
+      var isIPad = /ipad/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      var locationHint = isIPad ? 'at the top of your screen' : 'at the bottom of your screen';
+      document.getElementById('ios-nudge-location').textContent = locationHint;
+
+      var nudge = document.getElementById('ios-nudge');
+
+      // Slide in after 2.5 s — gives the page time to settle
+      setTimeout(function () { nudge.classList.add('show'); }, 2500);
+
+      // Auto-hide after 12 s so it doesn't become annoying
+      var autoHide = setTimeout(function () { nudge.classList.remove('show'); }, 14500);
+
+      document.getElementById('ios-nudge-close').addEventListener('click', function () {
+        clearTimeout(autoHide);
+        nudge.classList.remove('show');
+        localStorage.setItem(STORAGE_KEY, '1');
+      });
+    }());
+  </script>
+
+  <!-- ══════════════════════════════════════════════════
+       ROTATE-TO-LANDSCAPE OVERLAY
+       Shown only when the game is active and the device
+       is in portrait mode (phone or iPad).
+       ══════════════════════════════════════════════════ -->
+  <div id="rotateOverlay" aria-live="polite" aria-label="Please rotate your device">
+    <div class="rotate-phone-icon">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none"
+           stroke="rgba(255,255,255,0.9)" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round">
+        <!-- phone outline -->
+        <rect x="7" y="2" width="10" height="18" rx="2" ry="2"/>
+        <!-- rotation arrow -->
+        <path d="M3 12 A9 9 0 0 1 21 12" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" fill="none"/>
+        <polyline points="18 9 21 12 18 15" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
+      </svg>
+    </div>
+    <h2 class="rotate-title">Rotate your device</h2>
+    <p class="rotate-body">Mahjong needs landscape mode to display correctly.</p>
+  </div>
+
+  <script>
+    /* Lock landscape across the whole app on phone-sized screens.
+       Pre-game and game both need landscape now. The body.game-running
+       class is preserved so existing CSS rotate-overlay rules still
+       fire only while a game is in progress. */
+    (function () {
+      function isPhoneSize() {
+        return window.matchMedia('(max-height: 600px)').matches;
+      }
+
+      function lockLandscape() {
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          screen.orientation.lock('landscape').catch(function () {});
+        }
+      }
+      function unlockLandscape() {
+        if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+          try { screen.orientation.unlock(); } catch (e) {}
+        }
+      }
+
+      /* App-wide lock on phone (always, whether pre-game or game). */
+      function applyAppLock() {
+        if (isPhoneSize()) lockLandscape();
+        else unlockLandscape();
+      }
+      window.addEventListener('resize', applyAppLock);
+      window.addEventListener('orientationchange', applyAppLock);
+      applyAppLock();
+
+      /* Keep body.game-running in sync with #gameScreen visibility so the
+         existing CSS rotate overlay only triggers during gameplay. */
+      var gameScreen = document.getElementById('gameScreen');
+      if (!gameScreen) return;
+
+      function onGameActive() {
+        document.body.classList.add('game-running');
+        lockLandscape();
+      }
+      function onGameInactive() {
+        document.body.classList.remove('game-running');
+        if (!isPhoneSize()) unlockLandscape();
+      }
+
+      var observer = new MutationObserver(function () {
+        if (gameScreen.classList.contains('hidden')) onGameInactive();
+        else onGameActive();
+      });
+      observer.observe(gameScreen, { attributes: true, attributeFilter: ['class'] });
+
+      if (!gameScreen.classList.contains('hidden')) onGameActive();
+    }());
+  </script>
+</body>
+
+</html>

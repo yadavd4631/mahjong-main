@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "773473977215",
+    "project_id": "mahjo-app",
+    "storage_bucket": "mahjo-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:773473977215:android:ca349d58fe0386da22504a",
+        "android_client_info": {
+          "package_name": "com.mahjo.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "773473977215-gdrmlcpa6ikr7btppponknbn0b8653pg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mahjo.app",
+            "certificate_hash": "f1f7d979b8e947a896f4318cf7e627c58b51f3f1"
+          }
+        },
+        {
+          "client_id": "773473977215-sel9fjgrlt19rpkjgdar0jn6sli52g24.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mahjo.app",
+            "certificate_hash": "720f30373ecbf087d416e1fa35aafe1924cd7bb5"
+          }
+        },
+        {
+          "client_id": "773473977215-kfomftd7k0d0lvknldqb25hl6341d2mf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkjWUICKSWZIHGEwHR1a_ciaJBkeaqEus"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "773473977215-kfomftd7k0d0lvknldqb25hl6341d2mf.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

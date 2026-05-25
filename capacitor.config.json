@@ -1,0 +1,15 @@
+{
+  "appId": "com.mahjo.app",
+  "appName": "Mahjo",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["www.mahjo.app", "mahjo-app.firebaseapp.com"]
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
+    }
+  }
+}

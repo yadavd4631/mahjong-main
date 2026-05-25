@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mahjo — Generate Icons</title>
+  <style>
+    body { font-family: sans-serif; background: #0B3B2C; color: #E8B84B; padding: 40px; }
+    button { background: #E8B84B; color: #0B3B2C; border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 8px; margin: 8px; }
+    canvas { display: none; }
+    #status { margin-top: 20px; font-size: 14px; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <h2>Mahjo Icon Generator</h2>
+  <p>Click each button to download the file. Place the downloaded files in the correct folder.</p>
+
+  <button onclick="generate('icon-192', 192)">Download icon-192.png → /public/images/icons/</button>
+  <button onclick="generate('icon-512', 512)">Download icon-512.png → /public/images/icons/</button>
+  <button onclick="generateSplash()">Download splash-2048.png → /public/images/brand/</button>
+
+  <canvas id="canvas"></canvas>
+  <div id="status"></div>
+
+  <script>
+    const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="196" fill="#0B3B2C"/>
+  <path d="M 108 240 Q 68 512 108 784" stroke="#E8B84B" stroke-width="24" fill="none" stroke-linecap="round"/>
+  <path fill="#E8B84B" fill-rule="evenodd" d="M 140 740 Q 140 800 200 800 L 824 800 Q 884 800 884 740 L 884 280 Q 884 220 824 220 L 200 220 Q 140 220 140 280 Z M 397 800 A 115 330 0 0 1 627 800 Z"/>
+  <path d="M 916 240 Q 956 512 916 784" stroke="#E8B84B" stroke-width="24" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+    const SPLASH_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 2048">
+  <rect width="1536" height="2048" fill="#0B3B2C"/>
+  <g transform="translate(468,500) scale(0.5859)">
+    <path d="M 108 240 Q 68 512 108 784" stroke="#E8B84B" stroke-width="24" fill="none" stroke-linecap="round"/>
+    <path fill="#E8B84B" fill-rule="evenodd" d="M 140 740 Q 140 800 200 800 L 824 800 Q 884 800 884 740 L 884 280 Q 884 220 824 220 L 200 220 Q 140 220 140 280 Z M 397 800 A 115 330 0 0 1 627 800 Z"/>
+    <path d="M 916 240 Q 956 512 916 784" stroke="#E8B84B" stroke-width="24" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="768" y="1230" text-anchor="middle" font-family="'Courier New', monospace" font-weight="700" font-size="190" letter-spacing="52" fill="#E8B84B">MAHJO</text>
+</svg>`;
+
+    function svgToPng(svgString, width, height, filename) {
+      const canvas = document.getElementById('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      const blob = new Blob([svgString], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(pngBlob => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(pngBlob);
+          a.download = filename;
+          a.click();
+          document.getElementById('status').textContent = `✓ Downloaded ${filename}`;
+        }, 'image/png');
+      };
+      img.src = url;
+    }
+
+    function generate(name, size) {
+      svgToPng(ICON_SVG, size, size, `${name}.png`);
+    }
+
+    function generateSplash() {
+      svgToPng(SPLASH_SVG, 1536, 2048, 'splash-2048.png');
+    }
+  </script>
+</body>
+</html>

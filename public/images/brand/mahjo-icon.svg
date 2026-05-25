@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Mahjo app icon</title>
+  <desc id="desc">A dark green and gold mahjong monogram for Mahjo.</desc>
+  <rect width="1024" height="1024" rx="196" fill="#0B3B2C"/>
+  <path d="M 108 240 Q 68 512 108 784" stroke="#E8B84B" stroke-width="24" fill="none" stroke-linecap="round"/>
+  <path fill="#E8B84B" fill-rule="evenodd" d="M 140 740 Q 140 800 200 800 L 824 800 Q 884 800 884 740 L 884 280 Q 884 220 824 220 L 200 220 Q 140 220 140 280 Z M 397 800 A 115 330 0 0 1 627 800 Z"/>
+  <path d="M 916 240 Q 956 512 916 784" stroke="#E8B84B" stroke-width="24" fill="none" stroke-linecap="round"/>
+</svg>
